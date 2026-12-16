@@ -74,8 +74,6 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
 
 - The launcher's Favorites are empty on a fresh install (the layout ships no
   default favorites).
-- Under the dark themes, app windows (Dolphin, System Settings) stay light inside;
-  only the title bar turns dark. Still to investigate.
 - Papirus folders are blue, not Odoo purple (`papirus-folders` is not in the Ubuntu
   archive).
 - The old provisioning themes `odoo-light` / `odoo-dark` stay installed next to
