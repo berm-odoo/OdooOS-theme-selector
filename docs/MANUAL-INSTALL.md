@@ -54,7 +54,7 @@ for theme in look-and-feel/*/odoo-*/; do
     sudo cp -R "$theme" /usr/share/plasma/look-and-feel/
 done
 
-# 4. Keyboard shortcut schemes (listed in System Settings > Shortcuts > Load Scheme)
+# 4. Keyboard shortcut schemes (listed in System Settings > Shortcuts > Import…)
 sudo install -d -m 755 /usr/share/kcmkeys
 sudo install -m 644 shortcuts/odoo-*.kksrc /usr/share/kcmkeys/
 
@@ -163,7 +163,7 @@ theme's layout.
 
 **Keyboard shortcuts**: *System Settings → Keyboard → Shortcuts*, then
 
-- after a system-wide install: *Load Scheme…*, pick *Odoo (Windows)* or
+- after a system-wide install: *Import…*, pick *Odoo (Windows)* or
   *Odoo (macOS / Gnome)*, then *Apply*;
 - with only the repository: *Import…*, pick `shortcuts/odoo-windows.kksrc` or
   `shortcuts/odoo-gnome.kksrc`, then *Apply*.

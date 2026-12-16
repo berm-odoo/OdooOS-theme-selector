@@ -23,6 +23,7 @@ assets/                      # Files referenced by the themes (wallpapers, icons
 docs/
 ├── MANUAL-INSTALL.md        # Installing every file by hand, system-wide or per user
 ├── SHORTCUTS.md             # Keyboard shortcut sets (Windows / macOS-Gnome)
+├── shortcuts-import/        # PDF guide: importing a shortcut scheme by hand (HTML source + screenshots)
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Plasma shortcut schemes (Windows / macOS-Gnome)
@@ -63,7 +64,9 @@ dpkg-buildpackage -us -uc -b                     # writes ../odooos-theme-select
 sudo apt install ../odooos-theme-selector_*_all.deb
 ```
 
-The first-login service is installed but not enabled, as with the script.
+The first-login service is installed but not enabled, as with the script. The PDF
+guide to import the shortcuts by hand is installed as
+`/usr/share/doc/odooos-theme-selector/import-keyboard-shortcuts.pdf`.
 
 ## Getting started
 
@@ -122,8 +125,10 @@ normal user, the script then runs itself again through sudo. From a root shell
 (`su -`, root SSH), `apply` targets the user logged in to the desktop.
 
 The shortcut schemes can also be loaded by hand in *System Settings → Keyboard →
-Shortcuts → Load Scheme…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)* (see
-`docs/SHORTCUTS.md`).
+Shortcuts → Import…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)*, then *Apply*.
+Step by step, with screenshots:
+[docs/shortcuts-import/import-keyboard-shortcuts.pdf](docs/shortcuts-import/import-keyboard-shortcuts.pdf)
+(see also `docs/SHORTCUTS.md`).
 
 The macOS / Gnome themes use the Papirus icons (`papirus-icon-theme`); the script
 installs the package with apt when it is missing.

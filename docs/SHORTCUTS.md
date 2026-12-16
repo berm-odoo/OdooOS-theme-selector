@@ -93,8 +93,9 @@ shortcut set. Until then, `odooos-theme-selector apply` or System Settings.
   is taken from it and reported ("freed Alt+F1 from …"), as System Settings does
   when a key is reassigned. It also reports actions it skipped (app not installed
   or never started) or could not set; the latter makes it exit with status 1.
-- **By hand**: *System Settings → Keyboard → Shortcuts → Load Scheme…*, pick
-  *Odoo (Windows)* or *Odoo (macOS / Gnome)*, then *Apply*.
+- **By hand**: *System Settings → Keyboard → Shortcuts → Import…*, pick
+  *Odoo (Windows)* or *Odoo (macOS / Gnome)*, then *Import* and *Apply*. Step by step,
+  with screenshots, for end users: [shortcuts-import/import-keyboard-shortcuts.pdf](shortcuts-import/import-keyboard-shortcuts.pdf).
 
 Either way, only the actions in the scheme change.
 

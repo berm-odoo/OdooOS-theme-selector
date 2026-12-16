@@ -10,3 +10,7 @@ override_dh_install:
 # The first-login service ships disabled (its preset keeps it off too):
 # an administrator turns it on with systemctl --global enable.
 override_dh_installsystemduser:
+
+# Ship the PDF guide as is, so it opens with a double click.
+override_dh_compress:
+	dh_compress -X.pdf

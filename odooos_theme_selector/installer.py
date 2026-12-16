@@ -101,7 +101,7 @@ def install_global_themes(share_directory: Path) -> None:
 
 
 def install_keyboard_shortcut_schemes(share_directory: Path) -> None:
-    # Plasma lists every scheme in this directory under System Settings > Shortcuts > Load Scheme.
+    # Plasma lists every scheme in this directory under System Settings > Shortcuts > Import….
     shortcut_schemes_directory = share_directory / "kcmkeys"
     shortcut_scheme_files = sorted((REPOSITORY_ROOT / "shortcuts").glob("odoo-*.kksrc"))
     for shortcut_scheme_file in shortcut_scheme_files:

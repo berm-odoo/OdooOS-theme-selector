@@ -6,7 +6,7 @@ assets/pixmaps/taskbar-menu-icon.png   usr/share/pixmaps
 # Global themes (look-and-feel/<Layout>/Docs/ is reference material, not a theme).
 look-and-feel/*/odoo-*                 usr/share/plasma/look-and-feel
 
-# Keyboard shortcut schemes, listed in System Settings > Shortcuts > Load Scheme.
+# Keyboard shortcut schemes, listed in System Settings > Shortcuts > Import….
 shortcuts/odoo-*.kksrc                 usr/share/kcmkeys
 
 # The selector and its window; debian/odooos-theme-selector.links puts the commands in /usr/bin.

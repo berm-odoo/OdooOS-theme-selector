@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  Source of import-keyboard-shortcuts.pdf. Rebuild the PDF after editing, from this directory:
+      weasyprint import-keyboard-shortcuts.html import-keyboard-shortcuts.pdf
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Importing the Odoo-OS keyboard shortcuts</title>
+<meta name="author" content="BE SysAdmins Team">
+<meta name="description" content="Load the Odoo (Windows) or Odoo (macOS / Gnome) keyboard shortcut scheme by hand in Plasma System Settings">
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 18mm 20mm 18mm;
+    @bottom-left { content: "Odoo-OS · Importing the keyboard shortcuts"; font: 8pt "Noto Sans", sans-serif; color: #8a8a8a; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Noto Sans", sans-serif; color: #8a8a8a; }
+  }
+  :root { --purple: #714B67; --purple-light: #f4eff3; --ink: #1f1f1f; --muted: #5c5c5c; --rule: #dcdcdc; }
+  html { font: 10pt/1.5 "Noto Sans", sans-serif; color: var(--ink); }
+  body { margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 4pt; color: var(--purple); }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; color: var(--purple); }
+  p { margin: 0 0 6pt; }
+  .subtitle { font-size: 11pt; color: var(--muted); margin-bottom: 14pt; }
+  .byline { font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 6pt; margin-bottom: 4pt; }
+  kbd { font: 8.5pt "Noto Sans Mono", monospace; background: #f2f2f2; border: 1px solid #cfcfcf; border-radius: 3pt; padding: 0 3pt; white-space: nowrap; }
+  .ui { font-weight: 600; }
+  .note { background: var(--purple-light); border-left: 3pt solid var(--purple); padding: 6pt 9pt; margin: 8pt 0; }
+  .note p:last-child { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9pt; }
+  th, td { text-align: left; padding: 3pt 6pt; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--purple); font-weight: 600; border-bottom: 1.5pt solid var(--purple); }
+
+  .step { break-inside: avoid; margin: 0 0 14pt; }
+  .step-head { display: flex; align-items: baseline; gap: 8pt; margin-bottom: 4pt; }
+  .step-number { flex: none; width: 18pt; height: 18pt; border-radius: 50%; background: var(--purple); color: white; font-weight: 700; font-size: 10pt; text-align: center; line-height: 18pt; }
+  .step-title { font-size: 12pt; font-weight: 700; }
+  .step p { margin-left: 26pt; }
+  .step img { display: block; width: 78%; margin: 6pt 0 0 26pt; border: 1px solid var(--rule); border-radius: 4pt; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Importing the Odoo-OS keyboard shortcuts</h1>
+<p class="subtitle">Load the <span class="ui">Odoo (Windows)</span> or <span class="ui">Odoo (macOS / Gnome)</span> shortcut scheme by hand, in System Settings.</p>
+<p class="byline">Odoo-OS · KDE Plasma 6 · BE SysAdmins Team &lt;besysadmin@odoo.com&gt;</p>
+
+<h2>When you need this</h2>
+<p>Choosing a layout in <span class="ui">Odoo-OS Desktop</span> (in the application menu) already loads the matching shortcuts. Use this guide when you want to load or switch the shortcuts on their own: for example to keep the Windows layout with the macOS / Gnome keys, or to get the Odoo-OS keys back after changing them.</p>
+<p>Both schemes come with Odoo-OS (package <span class="ui">odooos-theme-selector</span>), so they are already in System Settings. No administrator rights are needed: the shortcuts change for your account only.</p>
+
+<h2>Which scheme to choose</h2>
+<table>
+  <tr><th>Scheme</th><th>Made for</th><th>A few of its keys</th></tr>
+  <tr>
+    <td class="ui">Odoo (Windows)</td>
+    <td>The Windows layout: taskbar at the bottom</td>
+    <td><kbd>Meta</kbd> application menu · <kbd>Meta+Tab</kbd> task view · <kbd>Meta+R</kbd> run · <kbd>Meta+Up</kbd>/<kbd>Meta+Down</kbd> maximise / minimise · <kbd>Ctrl+Shift+Esc</kbd> task manager</td>
+  </tr>
+  <tr>
+    <td class="ui">Odoo (macOS / Gnome)</td>
+    <td>The macOS / Gnome layout: top bar and dock</td>
+    <td><kbd>Meta</kbd> overview · <kbd>Meta+A</kbd> all applications · <kbd>Meta+Space</kbd> search · <kbd>Meta+Q</kbd> close window · <kbd>Meta+H</kbd> hide</td>
+  </tr>
+</table>
+<p>Both schemes also share the usual keys: <kbd>Meta+L</kbd> lock the screen, <kbd>Ctrl+Alt+T</kbd> terminal, <kbd>Meta+E</kbd> files, <kbd>Meta+I</kbd> System Settings, <kbd>Print</kbd> screenshot. <kbd>Meta</kbd> is the Windows key.</p>
+
+<div class="note">
+  <p>Importing a scheme changes only the shortcuts Odoo-OS sets. Your other shortcuts are kept. Importing the other Odoo scheme later switches back completely.</p>
+</div>
+
+<h2 class="page-break">Steps</h2>
+
+<div class="step">
+  <div class="step-head"><span class="step-number">1</span><span class="step-title">Open the Shortcuts page</span></div>
+  <p>Open <span class="ui">System Settings</span> from the application menu, or press <kbd>Meta+I</kbd>. Type <span class="ui">keyboard</span> in the search field at the top left, then click <span class="ui">Shortcuts</span> under <span class="ui">Keyboard</span>.</p>
+  <img src="images/1-open-shortcuts.png" alt="System Settings with keyboard typed in the search field and Shortcuts highlighted in the list">
+</div>
+
+<div class="step">
+  <div class="step-head"><span class="step-number">2</span><span class="step-title">Click Import…</span></div>
+  <p>On the <span class="ui">Shortcuts</span> page, click <span class="ui">Import…</span> at the top right.</p>
+  <img src="images/2-import-button.png" alt="The Shortcuts page, with an arrow pointing at the Import button at the top right">
+</div>
+
+<div class="step page-break">
+  <div class="step-head"><span class="step-number">3</span><span class="step-title">Choose the Odoo scheme</span></div>
+  <p>The <span class="ui">Import Shortcut Scheme</span> window opens. Open the list and choose <span class="ui">Odoo (macOS / Gnome)</span> or <span class="ui">Odoo (Windows)</span>.</p>
+  <img src="images/3-choose-scheme.png" alt="The scheme list open, with Odoo (macOS / Gnome) and Odoo (Windows) framed in red">
+</div>
+
+<div class="step">
+  <div class="step-head"><span class="step-number">4</span><span class="step-title">Click Import</span></div>
+  <p>Check that the list shows the scheme you want, then click <span class="ui">Import</span>. The window closes.</p>
+  <img src="images/4-import.png" alt="The Import Shortcut Scheme window with Odoo (macOS / Gnome) selected and an arrow pointing at the Import button">
+</div>
+
+<div class="step page-break">
+  <div class="step-head"><span class="step-number">5</span><span class="step-title">Click Apply</span></div>
+  <p>The new shortcuts are not saved yet: the window title shows <span class="ui">Shortcuts *</span>. Click <span class="ui">Apply</span> at the bottom right. The shortcuts work straight away, with no need to log out.</p>
+  <img src="images/5-apply.png" alt="The Shortcuts page with an arrow pointing at the Apply button at the bottom right">
+</div>
+
+<h2>Check that it worked</h2>
+<p>With <span class="ui">Odoo (macOS / Gnome)</span>, press <kbd>Meta+Space</kbd>: the search bar opens at the top of the screen. With <span class="ui">Odoo (Windows)</span>, press <kbd>Meta+R</kbd>: the same search bar opens, as the Windows <em>Run</em> box would.</p>
+
+<h2>If something goes wrong</h2>
+<table>
+  <tr><th>Problem</th><th>What to do</th></tr>
+  <tr><td>The Odoo schemes are not in the list</td><td>The package <span class="ui">odooos-theme-selector</span> is not installed: ask the BE SysAdmins Team.</td></tr>
+  <tr><td>Nothing changed after Import</td><td>Click <span class="ui">Apply</span> (step 5): until then the shortcuts are not saved.</td></tr>
+  <tr><td>One shortcut does not work</td><td>Its application may not be installed, or has never been started. Start it once, then import the scheme again.</td></tr>
+  <tr><td>You want the Odoo-OS keys back</td><td>Import the scheme again. Avoid <span class="ui">Defaults</span>: it resets <em>all</em> your shortcuts to Plasma's own, including the ones you set yourself.</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Odoo-OS keyboard shortcuts: macOS / Gnome layout (odoo-gnome-* themes).
 # Plasma shortcut scheme: installed into /usr/share/kcmkeys, loaded from
-# System Settings > Keyboard > Shortcuts > Load Scheme.
+# System Settings > Keyboard > Shortcuts > Import….
 #
 # Lists only the actions Odoo-OS changes; every other shortcut is left as it is.
 # Keep the same actions as odoo-windows.kksrc, so loading one scheme fully replaces
