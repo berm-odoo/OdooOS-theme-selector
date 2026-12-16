@@ -29,17 +29,22 @@ pinned apps, tray, clock, show desktop.
 Each layout ships as a light and a dark theme. Their `contents/defaults` and
 `contents/layouts/*.js` must be the same, except for:
 
-| Key                                 | Light         | Dark               |
-|-------------------------------------|---------------|--------------------|
-| `[kdeglobals][General] ColorScheme` | `BreezeLight` | `BreezeDark`       |
-| `[kdeglobals][Icons] Theme` Windows | `breeze`      | `breeze-dark`      |
-| `[kdeglobals][Icons] Theme` Gnome   | `Yaru-purple` | `Yaru-purple-dark` |
+| Key                                 | Light           | Dark           |
+|-------------------------------------|-----------------|----------------|
+| `[kdeglobals][General] ColorScheme` | `BreezeLight`   | `BreezeDark`   |
+| `[kdeglobals][Icons] Theme` Windows | `breeze`        | `breeze-dark`  |
+| `[kdeglobals][Icons] Theme` Gnome   | `Papirus-Light` | `Papirus-Dark` |
 
 The icon theme is the one thing that also differs between layouts: the macOS /
-Gnome themes use Ubuntu's Yaru icons (package `yaru-theme-icon`, installed by
-`install.sh`) in the purple accent. GNOME's own Adwaita was rejected: in Plasma its
-symbolic-only icons are not recoloured and disappear on dark backgrounds (e.g. the
-launcher's Log Out / Restart / Shut Down buttons), and it lacks icons KDE apps use.
+Gnome themes use Papirus (package `papirus-icon-theme`, installed by `install.sh`).
+Measured on the icons a Kubuntu 26.04 machine actually asks for, Papirus covers
+173/181 app icons, 19/21 System Settings pages and 70/75 tray icons (Breeze:
+131, 20, 65). Rejected:
+- GNOME's Adwaita: Plasma does not recolour its symbolic-only icons, which vanish
+  on dark backgrounds (e.g. the launcher's Log Out / Restart / Shut Down), and it
+  lacks icons KDE apps use.
+- Ubuntu's Yaru: GNOME-only coverage, it misses most tray and System Settings
+  icons (30/75 tray, 9/21 settings pages).
 
 Everything else is shared:
 

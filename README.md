@@ -59,9 +59,9 @@ With `--user`, the wallpaper and menu icon are installed next to the themes and
 the themes are rewritten to use them. A per-user theme takes precedence over the
 system-wide one with the same name.
 
-The macOS / Gnome themes use Ubuntu's Yaru icons (`yaru-theme-icon`). The
+The macOS / Gnome themes use the Papirus icons (`papirus-icon-theme`). The
 system-wide install adds the package with apt; `--user` and `--prefix` cannot, and
-print a warning if it is missing (`sudo apt install yaru-theme-icon`).
+print a warning if it is missing (`sudo apt install papirus-icon-theme`).
 
 Then pick the theme in *System Settings → Colors & Themes → Global Theme*
 (tick *Desktop and window layout* to get the panel layout).

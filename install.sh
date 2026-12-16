@@ -9,7 +9,7 @@
 # Also installs the keyboard shortcut sets and the odoo-os-shortcuts tool
 # (into /usr/bin, ~/.local/bin or DIR/bin). Shortcuts are not applied.
 # A system-wide install also apt-installs the packages the themes need
-# (yaru-theme-icon); --user and --prefix only warn if they are missing.
+# (papirus-icon-theme); --user and --prefix only warn if they are missing.
 set -eu
 
 usage() {
@@ -83,8 +83,8 @@ chmod 644 "$SHARE/pixmaps/taskbar-menu-icon.png"
 
 # Packages the themes depend on (not shipped in the repo). Only a system-wide
 # install can add them; the other modes just warn when one is missing.
-#   yaru-theme-icon  Yaru-purple / Yaru-purple-dark icons of the macOS / Gnome themes
-PACKAGES="yaru-theme-icon"
+#   papirus-icon-theme  Papirus-Light / Papirus-Dark icons of the macOS / Gnome themes
+PACKAGES="papirus-icon-theme"
 missing=""
 for pkg in $PACKAGES; do
     dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "ok installed" || missing="$missing $pkg"
