@@ -22,7 +22,7 @@ docs/
 ├── SHORTCUTS.md             # Keyboard shortcut sets (Windows / macOS-Gnome)
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
-shortcuts/                   # Shortcut sets + odoo-os-shortcuts import tool
+shortcuts/                   # Plasma shortcut schemes (Windows / macOS-Gnome)
 odooos-theme-selector        # Installs themes + assets system-wide (root)
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
@@ -54,8 +54,9 @@ sudo ./odooos-theme-selector                     # system-wide, for all users (/
 sudo ./odooos-theme-selector --prefix ~/staging  # into another directory, for packaging/tests
 ```
 
-Keyboard shortcuts are installed but not applied; import a set with
-`odoo-os-shortcuts windows` or `odoo-os-shortcuts gnome` (see `docs/SHORTCUTS.md`).
+Keyboard shortcuts are installed but not applied: load a scheme in *System Settings →
+Keyboard → Shortcuts → Load Scheme…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)*
+(see `docs/SHORTCUTS.md`).
 
 The macOS / Gnome themes use the Papirus icons (`papirus-icon-theme`); the script
 installs the package with apt when it is missing.

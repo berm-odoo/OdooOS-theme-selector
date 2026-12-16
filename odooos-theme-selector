@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Install the Odoo-OS global themes and the assets they reference, on Ubuntu.
 
-    sudo ./odooos-theme-selector                 system-wide, into /usr/share and /usr/bin (all users)
-    sudo ./odooos-theme-selector --prefix DIR    into DIR/share and DIR/bin, theme paths unchanged (staging / packaging / tests)
+    sudo ./odooos-theme-selector                 system-wide, into /usr/share (all users)
+    sudo ./odooos-theme-selector --prefix DIR    into DIR/share, theme paths unchanged (staging / packaging / tests)
 
 Must run as root: it apt-installs the packages the themes need (papirus-icon-theme).
-Also installs the keyboard shortcut sets and the odoo-os-shortcuts tool. Nothing is applied:
-pick the theme in System Settings, import shortcuts with odoo-os-shortcuts <layout>.
+Also installs the keyboard shortcut schemes. Nothing is applied: pick the theme in System
+Settings > Colors & Themes > Global Theme, the shortcuts in Keyboard > Shortcuts > Load Scheme.
 """
 import argparse
 import os
@@ -39,14 +39,14 @@ def parse_prefix_directory(prefix_argument: str) -> Path:
 def parse_command_line_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="odooos-theme-selector",
-        description="Install the Odoo-OS global themes, their assets, the keyboard shortcut sets and the odoo-os-shortcuts tool. Must run as root.",
+        description="Install the Odoo-OS global themes, their assets and the keyboard shortcut schemes. Must run as root.",
     )
     parser.add_argument(
         "--prefix",
         type=parse_prefix_directory,
         default=Path("/usr"),
         metavar="DIR",
-        help="install into DIR/share and DIR/bin instead of /usr (the themes keep pointing at /usr/share)",
+        help="install into DIR/share instead of /usr/share (the themes keep pointing at /usr/share)",
     )
     return parser.parse_args()
 
@@ -123,34 +123,40 @@ def install_global_themes(share_directory: Path) -> None:
         print(f"Installed global theme: {theme_directory.name}")
 
 
-def install_keyboard_shortcut_sets(share_directory: Path, bin_directory: Path) -> None:
-    shortcut_sets_directory = share_directory / "odoo-os/shortcuts"
-    if shortcut_sets_directory.exists():
-        shutil.rmtree(shortcut_sets_directory)
-    shortcut_sets_directory.mkdir(parents=True)
-    for odoo_os_directory in (shortcut_sets_directory.parent, shortcut_sets_directory):
-        odoo_os_directory.chmod(DIRECTORY_MODE)
-    shortcut_set_files = sorted((REPOSITORY_ROOT / "shortcuts").glob("*.conf"))
-    for shortcut_set_file in shortcut_set_files:
-        copy_file(shortcut_set_file, shortcut_sets_directory / shortcut_set_file.name)
-    copy_file(REPOSITORY_ROOT / "shortcuts/odoo-os-shortcuts", bin_directory / "odoo-os-shortcuts", mode=0o755)
+def install_keyboard_shortcut_schemes(share_directory: Path) -> None:
+    # Plasma lists every scheme in this directory under System Settings > Shortcuts > Load Scheme.
+    shortcut_schemes_directory = share_directory / "kcmkeys"
+    shortcut_scheme_files = sorted((REPOSITORY_ROOT / "shortcuts").glob("odoo-*.kksrc"))
+    for shortcut_scheme_file in shortcut_scheme_files:
+        copy_file(shortcut_scheme_file, shortcut_schemes_directory / shortcut_scheme_file.name)
+    installed_scheme_names = " ".join(shortcut_scheme_file.stem for shortcut_scheme_file in shortcut_scheme_files)
+    print(f"Installed shortcut schemes: {installed_scheme_names} (load in System Settings > Keyboard > Shortcuts > Load Scheme)")
 
-    # base.conf is shared by every layout, it is not a set the user can import on its own.
-    importable_layout_names = [shortcut_set_file.stem for shortcut_set_file in shortcut_set_files if shortcut_set_file.stem != "base"]
-    print(f"Installed shortcut sets: {' '.join(importable_layout_names)} (import with: odoo-os-shortcuts <layout>)")
+
+def remove_files_installed_by_older_versions(prefix_directory: Path) -> None:
+    # Older versions shipped their own shortcut sets and import tool, replaced by the Plasma schemes above.
+    obsolete_paths = [prefix_directory / "share/odoo-os/shortcuts", prefix_directory / "bin/odoo-os-shortcuts"]
+    for obsolete_path in obsolete_paths:
+        if obsolete_path.is_dir() and not obsolete_path.is_symlink():
+            shutil.rmtree(obsolete_path)
+        elif obsolete_path.exists() or obsolete_path.is_symlink():
+            obsolete_path.unlink()
+    odoo_os_share_directory = prefix_directory / "share/odoo-os"
+    if odoo_os_share_directory.is_dir() and not any(odoo_os_share_directory.iterdir()):
+        odoo_os_share_directory.rmdir()
 
 
 def main() -> int:
     arguments = parse_command_line_arguments()
     share_directory = arguments.prefix / "share"
-    bin_directory = arguments.prefix / "bin"
     try:
         ensure_running_as_root()
         ensure_running_on_a_debian_based_system()
         install_missing_apt_packages(REQUIRED_APT_PACKAGES)
         install_theme_assets(share_directory)
         install_global_themes(share_directory)
-        install_keyboard_shortcut_sets(share_directory, bin_directory)
+        install_keyboard_shortcut_schemes(share_directory)
+        remove_files_installed_by_older_versions(arguments.prefix)
     except (InstallError, OSError) as error:
         print(f"odooos-theme-selector: {error}", file=sys.stderr)
         return 1

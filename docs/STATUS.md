@@ -33,14 +33,15 @@ Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
 
 ### Keyboard shortcuts
 
-- One shared base set plus a set per layout (`shortcuts/base.conf`,
-  `windows.conf`, `gnome.conf`); full tables in [SHORTCUTS.md](SHORTCUTS.md).
+- One Plasma shortcut scheme per layout (`shortcuts/odoo-windows.kksrc`,
+  `shortcuts/odoo-gnome.kksrc`), listing only the actions Odoo-OS changes; full
+  tables in [SHORTCUTS.md](SHORTCUTS.md).
 - Gnome set: Meta alone or Meta+W opens the Overview, Meta+A the app launcher,
   Meta+Space KRunner, Meta+Q closes the window.
-- `odoo-os-shortcuts <layout>` imports a set into a running session (through
-  kglobalaccel over D-Bus) or, with `--config-dir`, into a user's config offline.
-  Shortcuts are never applied automatically: the first-login greeter or a sysadmin
-  imports them.
+- Installed into `/usr/share/kcmkeys/`, they show up in *System Settings → Keyboard
+  → Shortcuts → Load Scheme*. Shortcuts are never applied automatically; Plasma has
+  no command-line way to load a scheme. This replaces the `odoo-os-shortcuts` import
+  tool and its own `.conf` format.
 - Plasma 6 notes learned the hard way: Meta alone is a normal kglobalaccel key (the
   Plasma 5 `kwinrc [ModifierOnlyShortcuts]` setting is ignored), and key sequences
   must be sent to kglobalaccel as 4 ints or KWin aborts.
@@ -50,11 +51,11 @@ Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
 Ported from `install.sh` to Python (standard library only). Runs only as root, since
 it installs packages with apt; the `--user` mode of `install.sh` is gone.
 
-- `sudo ./odooos-theme-selector`: system-wide into `/usr/share` and `/usr/bin`; also
+- `sudo ./odooos-theme-selector`: system-wide into `/usr/share`; also
   apt-installs the packages the themes need (`papirus-icon-theme`).
 - `sudo ./odooos-theme-selector --prefix DIR`: staging / packaging (also installs the packages).
-- Installs the themes, assets, shortcut sets and the `odoo-os-shortcuts` tool;
-  applies nothing.
+- Installs the themes, assets and shortcut schemes; applies nothing. Removes the
+  `odoo-os-shortcuts` tool and its sets left by older versions.
 
 ### Tested on the test machine
 
@@ -79,8 +80,8 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
    - Done: `odooos-theme-selector` installs the same files as `install.sh`
      (checked file by file on the test machine). It runs only as root, so the
      `--user` mode is dropped.
-   - Left: clean up the shortcuts script `odoo-os-shortcuts` and share code
-     between it and `odooos-theme-selector`.
+   - Done: the `odoo-os-shortcuts` script is replaced by two Plasma shortcut
+     schemes (`.kksrc`), installed by `odooos-theme-selector`.
 2. **Make the script a selector.** Besides installing, it applies a choice for the
    current user:
 
@@ -93,8 +94,10 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
    | `gnome-dark`        | `odoo-gnome-dark`                                    | Gnome     |
    | `gnome-autosync`    | light/dark following the time of day                 | Gnome     |
 
-   Applying a choice sets the global theme with its layout and imports the
-   matching shortcut set.
+   Applying a choice sets the global theme with its layout and loads the
+   matching shortcut scheme. Plasma has no command-line way to load a scheme, so
+   the selector will read the `.kksrc` file and send its shortcuts to kglobalaccel
+   over D-Bus.
 3. **Qt front end.** A small Qt app over the selector: preview of each choice, one
    click to apply. Meant to become the first-login greeter, where each user picks
    their theme, layout and shortcuts.

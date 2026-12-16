@@ -1,15 +1,17 @@
 # Keyboard shortcuts
 
-> The source of truth is `shortcuts/*.conf`; keep these tables in sync when a
-> key changes. Key choices are still open for review.
+> The source of truth is `shortcuts/odoo-windows.kksrc` and
+> `shortcuts/odoo-gnome.kksrc`; keep these tables in sync when a key changes. Key choices are still open for review.
 
 Decisions so far:
 - **Different sets per layout**: Windows themes get Windows-style keys, macOS / Gnome
-  themes get Gnome / macOS-style keys. A shared base is identical in both.
+  themes get Gnome / macOS-style keys. A shared base (section 1) is identical in
+  both scheme files.
 - **Screenshots: keep both tools**: Flameshot on `Print`, Spectacle on `Meta+Shift+S`.
-- **Delivery: manual import**: `odooos-theme-selector` installs the sets, nothing is applied
-  automatically. Sysadmins import a set per user; a first-login greeter will let
-  users choose later. A user's other shortcuts are always kept.
+- **Delivery: Plasma shortcut schemes**: `odooos-theme-selector` installs one
+  scheme per layout, nothing is applied automatically. Users (or sysadmins) load
+  one in System Settings; the selector will apply it in a later step. A user's
+  other shortcuts are always kept.
 
 `Meta` = the Windows / Super key. ✅ = already the Plasma default, nothing to do.
 
@@ -67,45 +69,36 @@ Decisions so far:
 
 ## 5. Delivery
 
-No automatic switching. The goal is a first-login greeter where users choose
-their theme, layout and shortcut set; until then, sysadmins import a set by hand.
+No automatic switching yet. The goal is a first-login greeter where users choose
+their theme, layout and shortcut set; until then, a scheme is loaded by hand.
 
-- `shortcuts/base.conf`, `shortcuts/windows.conf`, `shortcuts/gnome.conf`: the sets.
-  Every action changed by one layout file must also be listed in the other, so
-  importing a set fully replaces the previous one.
-- `shortcuts/odoo-os-shortcuts <windows|gnome>` imports *base + layout* (installed
-  by `odooos-theme-selector` as `odoo-os-shortcuts`). Only the listed actions are touched;
-  everything else the user changed is kept.
-  - **Live** (default, run as the logged-in user): changed through Plasma's
-    shortcut service over D-Bus, active immediately. On Plasma 6 Wayland that
-    service lives inside KWin, so it cannot be restarted and its file cannot be
-    edited while the session runs.
-  - **Offline** (`--config-dir DIR`): writes the config files of a user who is not
-    logged in, or of `/etc/skel/.config` for new accounts. Active at next login.
+- `shortcuts/odoo-windows.kksrc` and `shortcuts/odoo-gnome.kksrc` are Plasma
+  shortcut schemes (the format of *Export Scheme* in System Settings), named
+  "Odoo (Windows)" and "Odoo (macOS / Gnome)" by their `[Settings] Name=` line.
+- They list only the actions Odoo-OS changes. Both files must list the same
+  actions, so loading one fully replaces the other; an empty value clears a
+  shortcut.
+- `odooos-theme-selector` installs them into `/usr/share/kcmkeys/`, next to
+  Plasma's own schemes, so they show up in the scheme list.
 
-### Usage
+### Loading a scheme
 
-```sh
-odoo-os-shortcuts --list                                  # available sets
-odoo-os-shortcuts gnome                                   # logged-in user, applies now
-sudo odoo-os-shortcuts windows --config-dir /home/alice/.config   # alice, next login
-sudo odoo-os-shortcuts windows --config-dir /etc/skel/.config     # new accounts
-```
+*System Settings → Keyboard → Shortcuts → Load Scheme…*, pick *Odoo (Windows)* or
+*Odoo (macOS / Gnome)*, then *Apply*. Only the actions in the scheme change.
 
-Run as root for another user's `~/.config`, the files are given back to that
-user. Live mode reports actions it could not set (for example an app that is not
-installed) and exits with status 1.
+Plasma has no command-line way to load a scheme: for now it is done per user,
+in their own session.
 
 ## 6. Conflicts found on the test machine
 
 - `Meta+Q` opens the Activity switcher and `Meta+A` cycles activities: the Gnome
-  set clears both, the Windows set restores them.
+  scheme clears both, the Windows scheme restores them.
 - Konsole `Ctrl+Alt+T`, Dolphin `Meta+E`, System Settings `Meta+I` and Spectacle
-  `Meta+Shift+S` are already defaults; the base set pins them anyway.
-- `Meta+R` is Spectacle's region recording by default: the Windows set leaves it
-  `Meta+Shift+R` only, the Gnome set restores both.
+  `Meta+Shift+S` are already defaults; both schemes pin them anyway.
+- `Meta+R` is Spectacle's region recording by default: the Windows scheme
+  leaves it `Meta+Shift+R` only, the Gnome scheme restores both.
 - `Meta` alone is a normal shortcut key in Plasma 6 (`Meta` in the shortcut list,
   as in Plasma's own `Meta, Alt+F1` for the launcher). The Plasma 5 setting
-  `kwinrc [ModifierOnlyShortcuts]` is ignored; the sets delete it if present.
-- Spectacle also takes `Print` by default: the base set removes it, so `Print`
-  goes to Flameshot.
+  `kwinrc [ModifierOnlyShortcuts]` is ignored.
+- Spectacle also takes `Print` by default: both schemes set its launcher to
+  `Meta+Shift+S` only, so `Print` goes to Flameshot.

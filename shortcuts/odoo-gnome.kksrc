@@ -1,0 +1,60 @@
+# Odoo-OS keyboard shortcuts: macOS / Gnome layout (odoo-gnome-* themes).
+# Plasma shortcut scheme: installed into /usr/share/kcmkeys, loaded from
+# System Settings > Keyboard > Shortcuts > Load Scheme.
+#
+# Lists only the actions Odoo-OS changes; every other shortcut is left as it is.
+# Keep the same actions as odoo-windows.kksrc, so loading one scheme fully replaces
+# the other. Alternative keys are separated by "; ", an empty value clears it.
+
+[Settings]
+Name=Odoo (macOS / Gnome)
+
+[ksmserver][Global Shortcuts]
+Lock Session=Meta+L; Screensaver
+Log Out=Ctrl+Alt+Del
+
+# Meta alone opens the Overview (Gnome "Activities").
+[kwin][Global Shortcuts]
+Overview=Meta; Meta+W
+Show Desktop=Meta+D
+Switch One Desktop to the Left=Meta+Ctrl+Left
+Switch One Desktop to the Right=Meta+Ctrl+Right
+Switch to Next Desktop=Meta+PgDown
+Switch to Previous Desktop=Meta+PgUp
+Walk Through Windows=Meta+Tab; Alt+Tab
+Window Close=Alt+F4; Meta+Q
+Window Maximize=Meta+Up
+Window Minimize=Meta+Down; Meta+H
+Window Quick Tile Bottom=
+Window Quick Tile Left=Meta+Left
+Window Quick Tile Right=Meta+Right
+Window Quick Tile Top=
+
+[plasmashell][Global Shortcuts]
+activate application launcher=Meta+A; Alt+F1
+manage activities=
+next activity=
+
+[org.kde.krunner.desktop][Global Shortcuts]
+_launch=Alt+Space; Alt+F2; Meta+Space; Search
+
+[org.kde.plasma-systemmonitor.desktop][Global Shortcuts]
+_launch=Meta+Esc
+
+[org.kde.konsole.desktop][Global Shortcuts]
+_launch=Ctrl+Alt+T
+
+[org.kde.dolphin.desktop][Global Shortcuts]
+_launch=Meta+E
+
+[systemsettings.desktop][Global Shortcuts]
+_launch=Meta+I
+
+# Screenshots: Spectacle on Meta+Shift+S, Print goes to Flameshot.
+# Spectacle's region recording: Plasma default.
+[org.kde.spectacle.desktop][Global Shortcuts]
+RecordRegion=Meta+Shift+R; Meta+R
+_launch=Meta+Shift+S
+
+[org.flameshot.Flameshot.desktop][Global Shortcuts]
+Capture=Print
