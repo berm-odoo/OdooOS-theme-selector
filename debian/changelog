@@ -1,0 +1,8 @@
+odooos-theme-selector (0.1.0) resolute; urgency=medium
+
+  * First package: the four global themes, their wallpapers, the two shortcut
+    schemes, the selector and its window, and the first-login service (not
+    enabled). papirus-icon-theme and the window's Qt packages become
+    dependencies instead of being installed by the script.
+
+ -- berm-odoo <berm@odoo.com>  Wed, 16 Dec 2026 16:02:02 +0100

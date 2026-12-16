@@ -14,6 +14,7 @@ Custom desktop themes and look-and-feel for **Odoo-OS**, an operating system bui
 ## Repository layout
 
 ```
+debian/                      # Debian packaging (dpkg-buildpackage)
 applications/                # Menu entry of the window (odooos-theme-selector.desktop)
 assets/                      # Files referenced by the themes (wallpapers, icons)
 ├── backgrounds/odoo/        # Desktop wallpaper, light + dark (day/night cycle)
@@ -49,6 +50,20 @@ install scripts…) will be added as the work progresses.
 |-----------|-----------------------|
 | Base      | Ubuntu 26.04 Server   |
 | Desktop   | KDE Plasma            |
+
+## Debian package
+
+`debian/` builds `odooos-theme-selector_<version>_all.deb`, which installs the same files
+as the script below, with `papirus-icon-theme` and the window's Qt packages as dependencies.
+On Ubuntu, from the repository:
+
+```sh
+sudo apt install debhelper dpkg-dev
+dpkg-buildpackage -us -uc -b                     # writes ../odooos-theme-selector_*_all.deb
+sudo apt install ../odooos-theme-selector_*_all.deb
+```
+
+The first-login service is installed but not enabled, as with the script.
 
 ## Getting started
 

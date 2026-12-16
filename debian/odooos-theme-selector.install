@@ -1,0 +1,20 @@
+# Wallpapers and launcher icon: the themes' layout scripts hard-code these /usr/share paths.
+assets/backgrounds/odoo                usr/share/backgrounds
+assets/wallpapers/Odoo                 usr/share/wallpapers
+assets/pixmaps/taskbar-menu-icon.png   usr/share/pixmaps
+
+# Global themes (look-and-feel/<Layout>/Docs/ is reference material, not a theme).
+look-and-feel/*/odoo-*                 usr/share/plasma/look-and-feel
+
+# Keyboard shortcut schemes, listed in System Settings > Shortcuts > Load Scheme.
+shortcuts/odoo-*.kksrc                 usr/share/kcmkeys
+
+# The selector and its window; debian/odooos-theme-selector.links puts the commands in /usr/bin.
+odooos_theme_selector                  usr/lib/odooos-theme-selector
+odooos-theme-selector                  usr/lib/odooos-theme-selector
+odooos-theme-selector-gui              usr/lib/odooos-theme-selector
+applications/odooos-theme-selector.desktop            usr/share/applications
+
+# First-login service, not enabled (see override_dh_installsystemduser in debian/rules).
+systemd/odooos-theme-selector-first-login.service     usr/lib/systemd/user
+systemd/90-odooos-theme-selector.preset               usr/lib/systemd/user-preset

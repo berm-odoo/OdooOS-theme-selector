@@ -1,0 +1,36 @@
+Source: odooos-theme-selector
+Section: x11
+Priority: optional
+Maintainer: berm-odoo <berm@odoo.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: odooos-theme-selector
+Architecture: all
+Depends: ${misc:Depends},
+# The selector: Python 3.10+ (union type hints), Plasma's commands, systemd's loginctl and busctl.
+         python3 (>= 3.10),
+         plasma-workspace,
+         libkf6config-bin,
+         systemd,
+# Icons of the macOS / Gnome themes.
+         papirus-icon-theme,
+# The window (odooos-theme-selector-gui).
+         python3-pyqt6,
+         python3-pyqt6.qtquick,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+Description: Odoo-OS desktop themes, layouts and keyboard shortcuts for KDE Plasma
+ Four Plasma global themes for Odoo-OS: a Windows-style layout (bottom taskbar)
+ and a macOS / Gnome-style layout (top bar and dock), each in light and dark,
+ with their wallpapers and two matching keyboard shortcut schemes.
+ .
+ odooos-theme-selector applies a theme, its layout and its shortcuts for a
+ user, light, dark or following the time of day; odooos-theme-selector-gui
+ offers the same choices in a window (menu entry "Odoo-OS Desktop").
+ .
+ A systemd user service can open the window at each user's first Plasma
+ login. It is installed but not enabled: turn it on with
+ systemctl --global enable odooos-theme-selector-first-login.service

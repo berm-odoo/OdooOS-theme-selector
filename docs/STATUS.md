@@ -168,4 +168,18 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
      Not tested yet: a real graphical login of a new user with it enabled.
 4. **Debian package.** Ship everything as a `.deb`: themes, assets, shortcut sets,
    the selector and the Qt app, with `papirus-icon-theme` as a dependency instead
-   of the script installing it.
+   of the script installing it. In progress on branch `debian-package`.
+   - Done: `debian/` (debhelper 13, native, `Architecture: all`). It installs the
+     same files, modes and `/usr/bin` links as `odooos-theme-selector install`
+     (checked by staging both and comparing). The first-login service stays off
+     (`dh_installsystemduser` overridden, preset shipped). On first install,
+     `preinst` removes the copies the script made and the old `odoo-os-shortcuts`
+     files, unless a package owns them.
+   - Still to do: build with `dpkg-buildpackage` on the test machine (only
+     emulated so far, debhelper is not on the dev machine), check the dependency
+     names against Ubuntu 26.04 (`libkf6config-bin` for kreadconfig6 /
+     kwriteconfig6, `qml6-module-qtquick-controls` / `-layouts`), run lintian,
+     install over a script install and on a fresh machine, and remove the package.
+   - To decide: a licence for `debian/copyright` (none in the repository yet);
+     what becomes of the `install` subcommand once the package exists (its error
+     hints still say `sudo odooos-theme-selector`).

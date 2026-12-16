@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# Keep bytecode a test run may have left in the checkout out of the package.
+override_dh_install:
+	dh_install --exclude=__pycache__
+
+# The first-login service ships disabled (its preset keeps it off too):
+# an administrator turns it on with systemctl --global enable.
+override_dh_installsystemduser:

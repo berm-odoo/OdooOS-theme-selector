@@ -1,0 +1,33 @@
+#!/bin/sh
+# Before the first install of the package: clear what the odooos-theme-selector script
+# installed by hand, so files it no longer ships do not linger next to the packaged ones.
+set -e
+
+# Removed only when no package owns them (an older Odoo-OS package may ship the same paths).
+remove_if_unowned() {
+    if [ -e "$1" ] || [ -L "$1" ]; then
+        if ! dpkg-query --search "$1" >/dev/null 2>&1; then
+            rm -rf "$1"
+        fi
+    fi
+}
+
+if [ "$1" = install ]; then
+    # Copies made by the script.
+    remove_if_unowned /usr/lib/odooos-theme-selector
+    remove_if_unowned /usr/share/plasma/look-and-feel/odoo-windows-light
+    remove_if_unowned /usr/share/plasma/look-and-feel/odoo-windows-dark
+    remove_if_unowned /usr/share/plasma/look-and-feel/odoo-gnome-light
+    remove_if_unowned /usr/share/plasma/look-and-feel/odoo-gnome-dark
+    remove_if_unowned /usr/share/backgrounds/odoo
+    remove_if_unowned /usr/share/wallpapers/Odoo
+    # Left by versions older than the script: shortcut sets and their import tool,
+    # replaced by the Plasma shortcut schemes.
+    remove_if_unowned /usr/bin/odoo-os-shortcuts
+    remove_if_unowned /usr/share/odoo-os/shortcuts
+    rmdir /usr/share/odoo-os 2>/dev/null || true
+fi
+
+#DEBHELPER#
+
+exit 0
