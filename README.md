@@ -45,7 +45,8 @@ install scripts…) will be added as the work progresses.
 ## Getting started
 
 ```sh
-sudo ./install.sh
+sudo ./install.sh                 # installs into /usr
+./install.sh --prefix ~/test-root # or into another directory (no sudo needed)
 ```
 
 Then pick the theme in *System Settings → Colors & Themes → Global Theme*
