@@ -7,7 +7,7 @@ Decisions so far:
 - **Different sets per layout**: Windows themes get Windows-style keys, macOS / Gnome
   themes get Gnome / macOS-style keys. A shared base is identical in both.
 - **Screenshots: keep both tools**: Flameshot on `Print`, Spectacle on `Meta+Shift+S`.
-- **Delivery: manual import**: `install.sh` installs the sets, nothing is applied
+- **Delivery: manual import**: `odooos-theme-selector` installs the sets, nothing is applied
   automatically. Sysadmins import a set per user; a first-login greeter will let
   users choose later. A user's other shortcuts are always kept.
 
@@ -74,7 +74,7 @@ their theme, layout and shortcut set; until then, sysadmins import a set by hand
   Every action changed by one layout file must also be listed in the other, so
   importing a set fully replaces the previous one.
 - `shortcuts/odoo-os-shortcuts <windows|gnome>` imports *base + layout* (installed
-  by `install.sh` as `odoo-os-shortcuts`). Only the listed actions are touched;
+  by `odooos-theme-selector` as `odoo-os-shortcuts`). Only the listed actions are touched;
   everything else the user changed is kept.
   - **Live** (default, run as the logged-in user): changed through Plasma's
     shortcut service over D-Bus, active immediately. On Plasma 6 Wayland that

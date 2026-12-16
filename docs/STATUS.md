@@ -45,14 +45,14 @@ Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
   Plasma 5 `kwinrc [ModifierOnlyShortcuts]` setting is ignored), and key sequences
   must be sent to kglobalaccel as 4 ints or KWin aborts.
 
-### Install script (`install.sh`)
+### Install script (`odooos-theme-selector`)
 
-- `sudo ./install.sh`: system-wide into `/usr/share` and `/usr/bin`; also
+Ported from `install.sh` to Python (standard library only). Runs only as root, since
+it installs packages with apt; the `--user` mode of `install.sh` is gone.
+
+- `sudo ./odooos-theme-selector`: system-wide into `/usr/share` and `/usr/bin`; also
   apt-installs the packages the themes need (`papirus-icon-theme`).
-- `./install.sh --user`: current user only (`~/.local/share`, `~/.local/bin`), no
-  sudo; theme paths are rewritten to the user's copies of the assets; missing
-  packages only produce a warning.
-- `./install.sh --prefix DIR`: staging / packaging.
+- `sudo ./odooos-theme-selector --prefix DIR`: staging / packaging (also installs the packages).
 - Installs the themes, assets, shortcut sets and the `odoo-os-shortcuts` tool;
   applies nothing.
 
@@ -74,9 +74,13 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
 
 ## Plan
 
-1. **Port the install script to Python.** Same modes (system-wide, `--user`,
-   `--prefix`) and behaviour as `install.sh`, sharing code with
-   `odoo-os-shortcuts`.
+1. **Port the install script to Python.** In progress on branch
+   `port-install-to-python`.
+   - Done: `odooos-theme-selector` installs the same files as `install.sh`
+     (checked file by file on the test machine). It runs only as root, so the
+     `--user` mode is dropped.
+   - Left: clean up the shortcuts script `odoo-os-shortcuts` and share code
+     between it and `odooos-theme-selector`.
 2. **Make the script a selector.** Besides installing, it applies a choice for the
    current user:
 

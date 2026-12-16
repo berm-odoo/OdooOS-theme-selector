@@ -36,7 +36,7 @@ Each layout ships as a light and a dark theme. Their `contents/defaults` and
 | `[kdeglobals][Icons] Theme` Gnome   | `Papirus-Light` | `Papirus-Dark` |
 
 The icon theme is the one thing that also differs between layouts: the macOS /
-Gnome themes use Papirus (package `papirus-icon-theme`, installed by `install.sh`).
+Gnome themes use Papirus (package `papirus-icon-theme`, installed by `odooos-theme-selector`).
 Measured on the icons a Kubuntu 26.04 machine actually asks for, Papirus covers
 173/181 app icons, 19/21 System Settings pages and 70/75 tray icons (Breeze:
 131, 20, 65). Rejected:
@@ -109,10 +109,8 @@ desktop icon positions (`ItemGeometries*`), saved schedules.
 ## 6. Everything in the repo
 
 Every file a theme references must live in this repository and be installed
-by `install.sh`. Hard-coded paths and where they come from (with
-`install.sh --user`, `/usr/share` becomes `~/.local/share` and the layout scripts
-are rewritten accordingly; a new hard-coded asset path must be added to
-`relocate_theme` in `install.sh`):
+by `odooos-theme-selector` (a new hard-coded asset path must be added to
+`install_theme_assets` in `odooos-theme-selector`). Hard-coded paths and where they come from:
 
 | Installed path                              | Repo source                     |
 |---------------------------------------------|---------------------------------|

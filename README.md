@@ -23,7 +23,7 @@ docs/
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Shortcut sets + odoo-os-shortcuts import tool
-install.sh                   # Installs themes + assets system-wide
+odooos-theme-selector        # Installs themes + assets system-wide (root)
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
 │   ├── odoo-windows-light/  # Global theme "Odoo Light (Windows)"
@@ -47,22 +47,18 @@ install scripts…) will be added as the work progresses.
 
 ## Getting started
 
+Run on the Ubuntu machine, as root (the script installs packages with apt):
+
 ```sh
-sudo ./install.sh                 # system-wide, for all users (/usr/share)
-./install.sh --user               # current user only, no sudo (~/.local/share)
-./install.sh --prefix ~/staging   # into another directory, for packaging/tests
+sudo ./odooos-theme-selector                     # system-wide, for all users (/usr/share)
+sudo ./odooos-theme-selector --prefix ~/staging  # into another directory, for packaging/tests
 ```
 
 Keyboard shortcuts are installed but not applied; import a set with
 `odoo-os-shortcuts windows` or `odoo-os-shortcuts gnome` (see `docs/SHORTCUTS.md`).
 
-With `--user`, the wallpaper and menu icon are installed next to the themes and
-the themes are rewritten to use them. A per-user theme takes precedence over the
-system-wide one with the same name.
-
-The macOS / Gnome themes use the Papirus icons (`papirus-icon-theme`). The
-system-wide install adds the package with apt; `--user` and `--prefix` cannot, and
-print a warning if it is missing (`sudo apt install papirus-icon-theme`).
+The macOS / Gnome themes use the Papirus icons (`papirus-icon-theme`); the script
+installs the package with apt when it is missing.
 
 Then pick the theme in *System Settings → Colors & Themes → Global Theme*
 (tick *Desktop and window layout* to get the panel layout).
