@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "besysadmin@odoo.com",
+                "Name": "Belgium System Administrators"
+            }
+        ],
+        "Description": "Default Odoo-OS light theme, Windows-style layout (bottom taskbar)",
+        "Id": "odoo-windows-light",
+        "License": "",
+        "Name": "Odoo Light (Windows)",
+        "Website": "odoo.com"
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;",
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-MainScript": "default"
+}
