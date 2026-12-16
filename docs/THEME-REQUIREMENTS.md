@@ -24,15 +24,22 @@ pinned apps, tray, clock, show desktop.
 - Bottom dock: floating, centred, fit content, *dodge windows*, height 70.
   Pinned apps only (icon task manager).
 
-## 1. Light / dark pairs are identical except for colours
+## 1. Light / dark pairs are identical except for colours and icons
 
 Each layout ships as a light and a dark theme. Their `contents/defaults` and
 `contents/layouts/*.js` must be the same, except for:
 
-| Key                               | Light         | Dark          |
-|-----------------------------------|---------------|---------------|
-| `[kdeglobals][General] ColorScheme` | `BreezeLight` | `BreezeDark`  |
-| `[kdeglobals][Icons] Theme`         | `breeze`      | `breeze-dark` |
+| Key                                 | Light         | Dark               |
+|-------------------------------------|---------------|--------------------|
+| `[kdeglobals][General] ColorScheme` | `BreezeLight` | `BreezeDark`       |
+| `[kdeglobals][Icons] Theme` Windows | `breeze`      | `breeze-dark`      |
+| `[kdeglobals][Icons] Theme` Gnome   | `Yaru-purple` | `Yaru-purple-dark` |
+
+The icon theme is the one thing that also differs between layouts: the macOS /
+Gnome themes use Ubuntu's Yaru icons (package `yaru-theme-icon`, installed by
+`install.sh`) in the purple accent. GNOME's own Adwaita was rejected: in Plasma its
+symbolic-only icons are not recoloured and disappear on dark backgrounds (e.g. the
+launcher's Log Out / Restart / Shut Down buttons), and it lacks icons KDE apps use.
 
 Everything else is shared:
 

@@ -8,6 +8,8 @@
 #
 # Also installs the keyboard shortcut sets and the odoo-os-shortcuts tool
 # (into /usr/bin, ~/.local/bin or DIR/bin). Shortcuts are not applied.
+# A system-wide install also apt-installs the packages the themes need
+# (yaru-theme-icon); --user and --prefix only warn if they are missing.
 set -eu
 
 usage() {
@@ -78,6 +80,24 @@ install_dir "$REPO/assets/wallpapers/Odoo"  "$SHARE/wallpapers/Odoo"    # [Wallp
 mkdir -p "$SHARE/pixmaps"
 cp "$REPO/assets/pixmaps/taskbar-menu-icon.png" "$SHARE/pixmaps/taskbar-menu-icon.png"
 chmod 644 "$SHARE/pixmaps/taskbar-menu-icon.png"
+
+# Packages the themes depend on (not shipped in the repo). Only a system-wide
+# install can add them; the other modes just warn when one is missing.
+#   yaru-theme-icon  Yaru-purple / Yaru-purple-dark icons of the macOS / Gnome themes
+PACKAGES="yaru-theme-icon"
+missing=""
+for pkg in $PACKAGES; do
+    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "ok installed" || missing="$missing $pkg"
+done
+if [ -n "$missing" ]; then
+    if [ "$USER_MODE" = 0 ] && [ "$PREFIX" = /usr ] && [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null; then
+        echo "Installing packages:$missing"
+        DEBIAN_FRONTEND=noninteractive apt-get install -y -q $missing >/dev/null 2>&1 \
+            || die "could not install:$missing (run apt-get update, then retry)"
+    else
+        echo "install.sh: warning: missing packages:$missing (install with: sudo apt install$missing)" >&2
+    fi
+fi
 
 # Global themes
 for theme in "$REPO"/look-and-feel/*/odoo-*/; do
