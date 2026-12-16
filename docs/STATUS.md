@@ -90,9 +90,9 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
      `--user` mode is dropped.
    - Done: the `odoo-os-shortcuts` script is replaced by two Plasma shortcut
      schemes (`.kksrc`), installed by `odooos-theme-selector`.
-2. **Make the script a selector.** In progress: `apply` works for the four
-   light / dark choices (tested on the test machine); the `-autosync` choices are
-   left. Besides installing, it applies a choice for the current user:
+2. **Make the script a selector.** Done: `apply` works for all six choices
+   (tested on the test machine). Besides installing, it applies a choice for the
+   current user:
 
    | Choice              | Theme applied                                        | Shortcuts |
    |---------------------|------------------------------------------------------|-----------|
@@ -107,6 +107,16 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
    matching shortcut scheme. Plasma has no command-line way to load a scheme, so
    the selector reads the `.kksrc` file and sends its shortcuts to kglobalaccel
    over D-Bus.
+
+   `-autosync` applies the light theme with its layout, then sets
+   `DefaultLightLookAndFeel` / `DefaultDarkLookAndFeel` and
+   `AutomaticLookAndFeel=true` in the user's `kdeglobals`. Plasma's
+   `lookandfeelautoswitcher` module picks up the change, applies the variant for
+   the current time of day right away and switches at sunrise / sunset. The other
+   choices also write their layout's light / dark pair, so turning automatic
+   switching on later in System Settings keeps the layout; applying them turns
+   automatic switching off. The switch at sunset itself is not tested yet (only
+   daytime so far).
 3. **Qt front end.** A small Qt app over the selector: preview of each choice, one
    click to apply. Meant to become the first-login greeter, where each user picks
    their theme, layout and shortcuts.

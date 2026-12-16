@@ -80,7 +80,7 @@ def find_user_to_apply_for(requested_user_name: str | None) -> str:
 def run_subcommand(arguments: argparse.Namespace) -> bool:
     if arguments.subcommand == "list":
         for theme_choice in THEME_CHOICES.values():
-            print(f"{theme_choice.name:15} global theme {theme_choice.look_and_feel_package_name}, shortcuts {theme_choice.shortcut_scheme_file_name}")
+            print(f"{theme_choice.name:17} {theme_choice.describe()}")
         return True
     if arguments.subcommand == "install":
         install_everything(arguments.prefix)

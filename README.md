@@ -59,10 +59,15 @@ Then apply a theme from your own Plasma session. This sets the global theme with
 its panel layout and the matching keyboard shortcuts:
 
 ```sh
-./odooos-theme-selector list                          # windows-light, windows-dark, gnome-light, gnome-dark
+./odooos-theme-selector list                          # windows-/gnome- with -light, -dark or -autosync
 ./odooos-theme-selector apply gnome-dark              # for yourself (asks for your sudo password)
+./odooos-theme-selector apply gnome-autosync          # light by day, dark by night
 sudo ./odooos-theme-selector apply windows-light --user alice   # for another logged-in user
 ```
+
+The `-autosync` choices turn on Plasma's automatic theme switching with the
+layout's light and dark themes; it follows the day-night schedule set in *System
+Settings → Colors & Themes → Global Theme*. Any other choice turns it off.
 
 The script always runs as root: started as a normal user it runs itself again
 through sudo. From a root shell (`su -`, root SSH), `apply` targets the user
