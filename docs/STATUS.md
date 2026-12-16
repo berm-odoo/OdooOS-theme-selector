@@ -175,11 +175,19 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
      (`dh_installsystemduser` overridden, preset shipped). On first install,
      `preinst` removes the copies the script made and the old `odoo-os-shortcuts`
      files, unless a package owns them.
-   - Still to do: build with `dpkg-buildpackage` on the test machine (only
-     emulated so far, debhelper is not on the dev machine), check the dependency
-     names against Ubuntu 26.04 (`libkf6config-bin` for kreadconfig6 /
-     kwriteconfig6, `qml6-module-qtquick-controls` / `-layouts`), run lintian,
-     install over a script install and on a fresh machine, and remove the package.
+   - Tested on the test machine (Ubuntu 26.04.1, Plasma 6.6.7): `dpkg-buildpackage
+     -us -uc -b` builds `odooos-theme-selector_0.1.0_all.deb`. Every dependency
+     exists in 26.04 (`kreadconfig6` / `kwriteconfig6` are in `libkf6config-bin`).
+     apt pulls in `papirus-icon-theme`, and the service stays disabled (globally
+     and per user). `apply gnome-dark` from `/usr/bin` works with 27 shortcuts. In
+     the window, driven over AT-SPI, Windows Light and macOS / Gnome Automatic
+     both apply. Remove and purge leave no files. Installing over a script install
+     clears its stray files and the old `odoo-os-shortcuts` files; reinstalling
+     works and `dpkg -V` is clean. With the service enabled, a real graphical
+     login (reboot, SDDM autologin) opens the welcome window. Closing it writes
+     the marker, and the next start is skipped.
+   - lintian: `no-copyright-file` (error) and `no-manual-page` for both
+     commands (warnings).
    - To decide: a licence for `debian/copyright` (none in the repository yet);
      what becomes of the `install` subcommand once the package exists (its error
      hints still say `sudo odooos-theme-selector`).
