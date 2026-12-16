@@ -18,7 +18,8 @@ pinned apps, tray, clock, show desktop.
 
 **macOS / Gnome** (reference: `look-and-feel/Gnome/Docs/Manual_Layout/`):
 - Top bar: floating, full width, always visible, height 40.
-  App menu | flexible spacer | margins separator, tray, clock, show desktop.
+  Full-screen launcher (Application Dashboard) | flexible spacer |
+  margins separator, tray, clock, show desktop.
   No pager.
 - Bottom dock: floating, centred, fit content, *dodge windows*, height 70.
   Pinned apps only (icon task manager).
@@ -71,6 +72,9 @@ These apps must be installed on the target system (system-wide Flatpaks for the
 
 ## 3. Application menu
 
+- Widget: Application Launcher (`org.kde.plasma.kickoff`) in the Windows layout,
+  full-screen Application Dashboard (`org.kde.plasma.kickerdash`) in the
+  macOS / Gnome layout
 - Launcher icon: `/usr/share/pixmaps/taskbar-menu-icon.png` (`assets/pixmaps/`)
 - Shortcut: `Alt+F1`
 - Apps shown by name (`showAppsByName=true`)

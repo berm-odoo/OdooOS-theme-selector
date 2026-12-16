@@ -35,7 +35,7 @@ desktops().forEach(function (desktop) {
     desktop.writeConfig("SlidePaths", "/usr/share/wallpapers/");
 });
 
-// --- Top bar: app menu | spacer | tray, clock, show desktop ---
+// --- Top bar: full-screen launcher | spacer | tray, clock, show desktop ---
 var top = new Panel;
 top.location = "top";
 top.height = 40;
@@ -44,13 +44,15 @@ top.lengthMode = "fill";
 top.hiding = "none";        // always visible
 top.floating = true;
 
-var kickoff = top.addWidget("org.kde.plasma.kickoff");
-kickoff.currentConfigGroup = ["General"];
-kickoff.writeConfig("icon", "/usr/share/pixmaps/taskbar-menu-icon.png");
-kickoff.writeConfig("showAppsByName", "true");
-kickoff.writeConfig("favoritesPortedToKAstats", "true");
-kickoff.currentConfigGroup = ["Shortcuts"];
-kickoff.writeConfig("global", "Alt+F1");
+// Full-screen app launcher (Application Dashboard), Gnome-overview style.
+var launcher = top.addWidget("org.kde.plasma.kickerdash");
+launcher.currentConfigGroup = ["General"];
+launcher.writeConfig("icon", "/usr/share/pixmaps/taskbar-menu-icon.png");
+launcher.writeConfig("showAppsByName", "true");
+launcher.writeConfig("favoritesPortedToKAstats", "true");
+launcher.writeConfig("systemFavorites", "suspend,hibernate,reboot,shutdown");
+launcher.currentConfigGroup = ["Shortcuts"];
+launcher.writeConfig("global", "Alt+F1");
 
 var spacer = top.addWidget("org.kde.plasma.panelspacer");
 spacer.currentConfigGroup = ["General"];
