@@ -12,7 +12,6 @@ from .user_session import UserSession, find_users_logged_in_to_a_desktop
 
 PROGRAM_NAME = "odooos-theme-selector"
 SUBCOMMAND_NAMES = ("install", "apply", "list")
-SYSTEM_SHARE_DIRECTORY = Path("/usr/share")
 
 
 def parse_prefix_directory(prefix_argument: str) -> Path:
@@ -102,7 +101,7 @@ def run_subcommand(arguments: argparse.Namespace) -> bool:
         install_everything(arguments.prefix)
         return True
     user_session = UserSession.find_running_session(find_user_to_apply_for(arguments.user_name))
-    return apply_theme_choice(THEME_CHOICES[arguments.choice], user_session, SYSTEM_SHARE_DIRECTORY)
+    return apply_theme_choice(THEME_CHOICES[arguments.choice], user_session)
 
 
 def main(command_line_arguments: list[str] | None = None) -> int:

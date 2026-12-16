@@ -64,6 +64,10 @@ root, since it installs packages with apt; the `--user` mode of `install.sh` is 
   need root: started as a normal user, the script runs itself again through sudo.
   From a root shell, `apply` targets the user logged in to the desktop (and asks
   for `--user` if there are several).
+- `apply` finds the themes and schemes where Plasma does: the user's data
+  directory (`$XDG_DATA_HOME`, default `~/.local/share`), then `/usr/local/share`
+  and `/usr/share`; schemes fall back to the repository's `shortcuts/`. So it
+  also works after a per-user install (docs/MANUAL-INSTALL.md).
 - The launcher widgets no longer set their own `Alt+F1`: each layout reset left a
   dead widget entry holding the key, so the scheme could not set it.
 
@@ -76,6 +80,11 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
 who is not in the sudo group (headless Plasma session: virtual KWin + plasmashell).
 Theme, layout, autosync and shortcuts applied; `--user` for someone else falls
 back to sudo and is refused.
+
+`apply` after a per-user install (system-wide Odoo themes and schemes moved away,
+user not in the sudo group): themes from `~/.local/share` with the rewritten
+wallpaper and icon paths, schemes from the repository or `~/.local/share/kcmkeys`,
+autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
 
 ### Open issues
 

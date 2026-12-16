@@ -9,6 +9,8 @@ from pathlib import Path
 from .errors import SelectorError
 
 SYSTEM_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+# Default XDG_DATA_DIRS: where Plasma looks for system-wide themes and shortcut schemes, after the user's own data directory.
+SYSTEM_DATA_DIRECTORIES = (Path("/usr/local/share"), Path("/usr/share"))
 GRAPHICAL_SESSION_TYPES = {"wayland", "x11"}
 
 
@@ -36,16 +38,30 @@ def find_users_logged_in_to_a_desktop() -> list[str]:
     return desktop_user_names
 
 
+def find_data_home_directory(user_id: int, home_directory: Path) -> Path:
+    """The user's XDG_DATA_HOME. Only known for the user running us: for another user, the default ~/.local/share."""
+    data_home_setting = os.environ.get("XDG_DATA_HOME", "")
+    if user_id == os.geteuid() and Path(data_home_setting).is_absolute():
+        return Path(data_home_setting)
+    return home_directory / ".local/share"
+
+
 @dataclass(frozen=True)
 class UserSession:
     user_name: str
     user_id: int
     home_directory: Path
     runtime_directory: Path
+    data_home_directory: Path
 
     @property
     def session_bus_socket(self) -> Path:
         return self.runtime_directory / "bus"
+
+    @property
+    def data_directories(self) -> list[Path]:
+        """In Plasma's lookup order: a theme or scheme in the user's own data directory hides a system-wide one."""
+        return [self.data_home_directory, *SYSTEM_DATA_DIRECTORIES]
 
     @classmethod
     def find_running_session(cls, user_name: str) -> "UserSession":
@@ -55,7 +71,8 @@ class UserSession:
             raise SelectorError(f"no such user: {user_name}") from None
         if user_entry.pw_uid == 0:
             raise SelectorError("themes are applied for a normal user, not root: pass --user NAME")
-        user_session = cls(user_name, user_entry.pw_uid, Path(user_entry.pw_dir), Path(f"/run/user/{user_entry.pw_uid}"))
+        home_directory = Path(user_entry.pw_dir)
+        user_session = cls(user_name, user_entry.pw_uid, home_directory, Path(f"/run/user/{user_entry.pw_uid}"), find_data_home_directory(user_entry.pw_uid, home_directory))
         if not user_session.session_bus_socket.is_socket():
             raise SelectorError(f"{user_name} is not logged in (no session bus at {user_session.session_bus_socket}): log in to Plasma first")
         return user_session
@@ -67,6 +84,8 @@ class UserSession:
             "LOGNAME": self.user_name,
             "PATH": SYSTEM_PATH,
             "XDG_RUNTIME_DIR": str(self.runtime_directory),
+            # Passed on so Plasma tools find a per-user install where we found it.
+            "XDG_DATA_HOME": str(self.data_home_directory),
             "DBUS_SESSION_BUS_ADDRESS": f"unix:path={self.session_bus_socket}",
             "XDG_CURRENT_DESKTOP": "KDE",
             "KDE_SESSION_VERSION": "6",

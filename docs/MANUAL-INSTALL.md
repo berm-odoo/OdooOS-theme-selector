@@ -3,7 +3,7 @@
 `sudo ./odooos-theme-selector` installs everything system-wide and
 `odooos-theme-selector apply <choice>` applies it. This page lists the same steps
 done by hand, so you can install, check or remove a single piece, and install for
-one user only without root.
+one user only without root. `apply` also works after a per-user install.
 
 Run the commands from the root of this repository, on the Ubuntu machine.
 
@@ -16,7 +16,7 @@ Run the commands from the root of this repository, on the Ubuntu machine.
 | Wallpaper package "Odoo"    | `assets/wallpapers/Odoo/`              | `/usr/share/wallpapers/Odoo/`                | `~/.local/share/wallpapers/Odoo/`                   |
 | Launcher icon               | `assets/pixmaps/taskbar-menu-icon.png` | `/usr/share/pixmaps/taskbar-menu-icon.png`   | `~/.local/share/pixmaps/taskbar-menu-icon.png`      |
 | Papirus icons (macOS / Gnome themes) | Ubuntu package `papirus-icon-theme` | `/usr/share/icons/Papirus*/` (apt)      | `~/.local/share/icons/Papirus*/`                    |
-| Shortcut schemes (2)        | `shortcuts/odoo-*.kksrc`               | `/usr/share/kcmkeys/odoo-*.kksrc`            | imported in System Settings (see below)             |
+| Shortcut schemes (2)        | `shortcuts/odoo-*.kksrc`               | `/usr/share/kcmkeys/odoo-*.kksrc`            | none needed (see below), or `~/.local/share/kcmkeys/` |
 
 `~/.local/share` is the default user data directory; if `XDG_DATA_HOME` is set,
 use that instead.
@@ -98,8 +98,29 @@ Step 2 rewrites the `/usr/share` paths, so `$DATA` must not contain a `|`. The
 `[Wallpaper] Image=Odoo` line of the themes needs no change: Plasma looks the
 "Odoo" wallpaper package up by name, in the user's data directory too.
 
-The shortcut schemes need no copy for one user: import the file directly (next
-section).
+The shortcut schemes need no copy for one user: `apply` falls back to the
+repository's `shortcuts/` directory, and System Settings can import the file
+directly (next section).
+
+## Applying with the selector
+
+After either install, as yourself, in your Plasma session:
+
+```sh
+./odooos-theme-selector apply gnome-dark
+```
+
+It needs no root. It finds the themes and shortcut schemes where Plasma does: your
+own data directory first (`$XDG_DATA_HOME`, default `~/.local/share`), then
+`/usr/local/share` and `/usr/share`. A scheme found nowhere in a `kcmkeys/`
+directory is read from the repository's `shortcuts/` directory. The output names
+the scheme file used.
+
+If you set `XDG_DATA_HOME`, set it for the whole Plasma session (e.g. in
+`~/.config/environment.d/`), not only in the shell: plasmashell loads the layout
+and must find the theme there too, or the reset leaves the desktop without panels.
+Run as root with `--user NAME`, the selector cannot see that user's
+`XDG_DATA_HOME` and uses `~NAME/.local/share`.
 
 ## Applying by hand
 

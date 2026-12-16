@@ -3,10 +3,14 @@ import sys
 from pathlib import Path
 
 from .errors import SelectorError
+from .installer import REPOSITORY_ROOT
 from .kglobalaccel import KGlobalAccelClient, ShortcutApplyReport
 from .shortcut_schemes import read_shortcut_scheme
 from .theme_choices import ThemeChoice
 from .user_session import UserSession
+
+REPOSITORY_SHORTCUTS_DIRECTORY = REPOSITORY_ROOT / "shortcuts"
+INSTALL_HINT = "install first with sudo odooos-theme-selector, or for yourself only as in docs/MANUAL-INSTALL.md"
 
 
 def apply_global_theme_with_layout(user_session: UserSession, look_and_feel_package_name: str) -> None:
@@ -40,7 +44,7 @@ def configure_light_dark_switching(user_session: UserSession, theme_choice: Them
 
 
 def print_shortcut_apply_report(shortcut_scheme_file: Path, report: ShortcutApplyReport) -> None:
-    print(f"Applied {len(report.applied_assignments)} shortcuts from {shortcut_scheme_file.name}")
+    print(f"Applied {len(report.applied_assignments)} shortcuts from {shortcut_scheme_file}")
     for freed_key in report.freed_keys:
         print(f"freed {freed_key.key_sequence} from {freed_key.component_name} / {freed_key.action_name}")
     for shortcut_assignment in report.unregistered_assignments:
@@ -49,14 +53,33 @@ def print_shortcut_apply_report(shortcut_scheme_file: Path, report: ShortcutAppl
         print(f"could not set {shortcut_assignment.component_name} / {shortcut_assignment.action_name}", file=sys.stderr)
 
 
-def apply_theme_choice(theme_choice: ThemeChoice, user_session: UserSession, share_directory: Path) -> bool:
+def find_installed_path(user_session: UserSession, relative_path: str) -> Path | None:
+    """First copy in the user's data directories, in Plasma's order: per-user install first, then system-wide."""
+    return next((data_directory / relative_path for data_directory in user_session.data_directories if (data_directory / relative_path).exists()), None)
+
+
+def ensure_global_themes_are_installed(user_session: UserSession, look_and_feel_package_names: tuple[str, ...]) -> None:
+    for package_name in look_and_feel_package_names:
+        if find_installed_path(user_session, f"plasma/look-and-feel/{package_name}/metadata.json") is None:
+            searched_directories = ", ".join(str(data_directory / "plasma/look-and-feel") for data_directory in user_session.data_directories)
+            raise SelectorError(f"global theme {package_name} not found in {searched_directories}: {INSTALL_HINT}")
+
+
+def find_shortcut_scheme_file(user_session: UserSession, shortcut_scheme_file_name: str) -> Path:
+    """An installed scheme (kcmkeys), else the repository's copy: a per-user install does not copy the schemes."""
+    installed_scheme_file = find_installed_path(user_session, f"kcmkeys/{shortcut_scheme_file_name}")
+    if installed_scheme_file is not None:
+        return installed_scheme_file
+    repository_scheme_file = REPOSITORY_SHORTCUTS_DIRECTORY / shortcut_scheme_file_name
+    if repository_scheme_file.is_file():
+        return repository_scheme_file
+    raise SelectorError(f"shortcut scheme {shortcut_scheme_file_name} not found in kcmkeys/ nor in {REPOSITORY_SHORTCUTS_DIRECTORY}: {INSTALL_HINT}")
+
+
+def apply_theme_choice(theme_choice: ThemeChoice, user_session: UserSession) -> bool:
     """Returns False when some shortcuts could not be set; the theme itself is applied either way."""
-    look_and_feel_package_names = (theme_choice.light_look_and_feel_package_name, theme_choice.dark_look_and_feel_package_name)
-    look_and_feel_directories = [share_directory / "plasma/look-and-feel" / package_name for package_name in look_and_feel_package_names]
-    shortcut_scheme_file = share_directory / "kcmkeys" / theme_choice.shortcut_scheme_file_name
-    for required_path in (*look_and_feel_directories, shortcut_scheme_file):
-        if not required_path.exists():
-            raise SelectorError(f"{required_path} is missing: install first with sudo odooos-theme-selector")
+    ensure_global_themes_are_installed(user_session, (theme_choice.light_look_and_feel_package_name, theme_choice.dark_look_and_feel_package_name))
+    shortcut_scheme_file = find_shortcut_scheme_file(user_session, theme_choice.shortcut_scheme_file_name)
 
     # Read the scheme before changing anything, so a broken scheme leaves the session untouched.
     shortcut_assignments = read_shortcut_scheme(shortcut_scheme_file)
