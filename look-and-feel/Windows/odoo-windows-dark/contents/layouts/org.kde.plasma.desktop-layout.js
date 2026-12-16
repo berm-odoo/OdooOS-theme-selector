@@ -3,28 +3,18 @@ var plasma = getApiVersion(1);
 var layout = {
     "desktops": [
         {
-            "applets": [
-            ],
+            "applets": [],
             "config": {
                 "/": {
-                    "ItemGeometries-1280x800": "",
-                    "ItemGeometries-1920x1080": "",
-                    "ItemGeometries-2048x1152": "",
-                    "ItemGeometriesHorizontal": "",
                     "formfactor": "0",
                     "immutability": "1",
                     "lastScreen": "0",
                     "wallpaperplugin": "org.kde.image"
                 },
-                "/ConfigDialog": {
-                    "DialogHeight": "630",
-                    "DialogWidth": "810"
-                },
                 "/Wallpaper/org.kde.image/General": {
-                    "DarkLightScheduleState": "AAAAAQAAAAgAAAGejUjr+AAAAAAAAAGei2OpaAAAAZ6Li+YwAAAAAQAAAZ6PBfWoAAABno8uMnAAAAGekm9vCAAAAAAAAAGekIlN0AAAAZ6Qsa3AAAAAAQAAAZ6ULTBQAAABnpRVlCgAAAGel5X2AAAAAAAAAAGela798AAAAZ6V14TwAAAAAQAAAZ6ZVGcQAAABnpl87hAAAAGenLx8+AAAAAAAAAGemtS5yAAAAZ6a/WPwAAAAAQAAAZ6ee5IYAAABnp6kPEAAAAGeoeMD8AAAAAAAAAGen/qFQAAAAZ6gI1KQAAAAAQAAAZ6jorVQAAABnqPLgqAAAAGepwmK6AAAAAAAAAGepSBccAAAAZ6lSUkAAAAAAQAAAZ6oydC4AAABnqjyuWAAAAGerDAVyAAAAAAAAAGeqkZDQAAAAZ6qb0soAAAAAQAAAZ6t8OBoAAABnq4Z6FAAAAGesVagqAAAAAAAAAGer2w1yAAAAZ6vlVkIAAAAAQAAAZ6zF+hIAAABnrNBC4g=",
-                    "DynamicMode": "",
+                    "DynamicMode": "1",
                     "FillMode": "0",
-                    "Image": "file:///usr/share/backgrounds/odoo/",
+                    "Image": "file:///usr/share/backgrounds/odoo/#day-night",
                     "SlidePaths": "/usr/share/wallpapers/"
                 }
             },
@@ -37,10 +27,6 @@ var layout = {
             "applets": [
                 {
                     "config": {
-                        "/": {
-                            "popupHeight": "509",
-                            "popupWidth": "647"
-                        },
                         "/General": {
                             "favoritesPortedToKAstats": "true",
                             "icon": "/usr/share/pixmaps/taskbar-menu-icon.png",
@@ -73,21 +59,15 @@ var layout = {
                     "plugin": "org.kde.plasma.icontasks"
                 },
                 {
-                    "config": {
-                    },
+                    "config": {},
                     "plugin": "org.kde.plasma.marginsseparator"
                 },
                 {
-                    "config": {
-                    },
+                    "config": {},
                     "plugin": "org.kde.plasma.systemtray"
                 },
                 {
                     "config": {
-                        "/": {
-                            "popupHeight": "451",
-                            "popupWidth": "560"
-                        },
                         "/Appearance": {
                             "fontWeight": "400",
                             "showDate": "true",
@@ -97,8 +77,7 @@ var layout = {
                     "plugin": "org.kde.plasma.digitalclock"
                 },
                 {
-                    "config": {
-                    },
+                    "config": {},
                     "plugin": "org.kde.plasma.showdesktop"
                 }
             ],
@@ -119,7 +98,6 @@ var layout = {
         }
     ],
     "serializationFormatVersion": "1"
-}
-;
+};
 
 plasma.loadSerializedLayout(layout);

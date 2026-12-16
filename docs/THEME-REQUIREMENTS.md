@@ -1,0 +1,83 @@
+# Global theme requirements
+
+Rules every Odoo-OS global theme must follow. The Windows-style themes
+(`look-and-feel/Windows/`) are the reference; the upcoming **macOS / Gnome**-style
+themes must reproduce the same content with their own layout.
+
+## 1. Light / dark pairs are identical except for colours
+
+Each layout ships as a light and a dark theme. Their `contents/defaults` and
+`contents/layouts/*.js` must be the same, except for:
+
+| Key                               | Light         | Dark          |
+|-----------------------------------|---------------|---------------|
+| `[kdeglobals][General] ColorScheme` | `BreezeLight` | `BreezeDark`  |
+| `[kdeglobals][Icons] Theme`         | `breeze`      | `breeze-dark` |
+
+Everything else is shared:
+
+| Key                                             | Value                     |
+|-------------------------------------------------|---------------------------|
+| `[kdeglobals][KDE] widgetStyle`                   | `Breeze`                  |
+| `[kcminputrc][Mouse] cursorTheme`                 | `breeze_cursors`          |
+| `[plasmarc][Theme] name` (Plasma style)           | `default` (= Breeze)      |
+| `[kwinrc][org.kde.kdecoration2]`                  | `org.kde.breeze` / `Breeze` |
+| `[kwinrc][DesktopSwitcher]` / `[WindowSwitcher]`  | `org.kde.breeze.desktop`  |
+| `[Wallpaper] Image`                               | `Odoo`                    |
+
+Naming: ID `odoo-<layout>-<light|dark>`, display name `Odoo <Light|Dark> (<Layout>)`.
+
+## 2. Taskbar / dock shortcuts
+
+The pinned applications must be the same, in this order, in every layout
+(icontasks `/General` → `launchers`):
+
+1. Dolphin — `applications:org.kde.dolphin.desktop`
+2. Konsole — `applications:org.kde.konsole.desktop`
+3. Discord (Flatpak) — `file:///var/lib/flatpak/app/com.discordapp.Discord/current/active/export/share/applications/com.discordapp.Discord.desktop`
+4. Google Chrome — `applications:google-chrome.desktop`
+5. ONLYOFFICE (Flatpak) — `file:///var/lib/flatpak/app/org.onlyoffice.desktopeditors/current/active/export/share/applications/org.onlyoffice.desktopeditors.desktop`
+6. Discover — `applications:org.kde.discover.desktop`
+7. Spotify (Flatpak) — `file:///var/lib/flatpak/app/com.spotify.Client/current/active/export/share/applications/com.spotify.Client.desktop`
+8. Joplin (Flatpak) — `file:///var/lib/flatpak/app/net.cozic.joplin_desktop/current/active/export/share/applications/net.cozic.joplin_desktop.desktop`
+9. Kooha (Flatpak) — `file:///var/lib/flatpak/app/io.github.seadve.Kooha/current/active/export/share/applications/io.github.seadve.Kooha.desktop`
+10. RustDesk — `applications:rustdesk.desktop`
+
+The Windows themes also carry the older `/` → `launchers` list (System Settings,
+Manage Software, Dolphin, Konsole, preferred browser); it is kept as-is.
+
+These apps must be installed on the target system (system-wide Flatpaks for the
+`/var/lib/flatpak` entries), otherwise the shortcut does not show.
+
+## 3. Application menu
+
+- Launcher icon: `/usr/share/pixmaps/taskbar-menu-icon.png` (`assets/pixmaps/`)
+- Shortcut: `Alt+F1`
+- Apps shown by name (`showAppsByName=true`)
+
+## 4. Wallpaper
+
+- Desktop: KPackage `/usr/share/backgrounds/odoo/` (`assets/backgrounds/odoo/`),
+  which has `images/` (light) and `images_dark/` (dark).
+- **Day/night cycle on**: `Image=file:///usr/share/backgrounds/odoo/#day-night`
+  and `DynamicMode=1` (switch at sunrise / sunset).
+- Do not ship `DarkLightScheduleState`: Plasma computes it at runtime.
+- `[Wallpaper] Image=Odoo` → `/usr/share/wallpapers/Odoo/` (`assets/wallpapers/Odoo/`).
+
+## 5. No machine-specific state
+
+Layout scripts must not contain values saved from one particular desktop:
+popup sizes (`popupWidth` / `popupHeight`), config dialog sizes (`/ConfigDialog`),
+desktop icon positions (`ItemGeometries*`), saved schedules.
+
+## 6. Everything in the repo
+
+Every file a theme references must live in this repository and be installed
+by `install.sh`. Hard-coded paths and where they come from:
+
+| Installed path                              | Repo source                     |
+|---------------------------------------------|---------------------------------|
+| `/usr/share/backgrounds/odoo/`              | `assets/backgrounds/odoo/`      |
+| `/usr/share/wallpapers/Odoo/`               | `assets/wallpapers/Odoo/`       |
+| `/usr/share/pixmaps/taskbar-menu-icon.png`  | `assets/pixmaps/`               |
+| `/usr/share/plasma/look-and-feel/odoo-*`    | `look-and-feel/<Layout>/odoo-*` |

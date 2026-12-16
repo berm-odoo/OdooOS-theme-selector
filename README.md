@@ -14,6 +14,13 @@ Custom desktop themes and look-and-feel for **Odoo-OS**, an operating system bui
 ## Repository layout
 
 ```
+assets/                      # Files referenced by the themes (wallpapers, icons)
+├── backgrounds/odoo/        # Desktop wallpaper, light + dark (day/night cycle)
+├── wallpapers/Odoo/         # Wallpaper package "Odoo"
+└── pixmaps/                 # Application menu icon
+docs/
+└── THEME-REQUIREMENTS.md    # Rules every global theme must follow
+install.sh                   # Installs themes + assets system-wide
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
 │   ├── odoo-windows-light/  # Global theme "Odoo Light (Windows)"
@@ -37,7 +44,12 @@ install scripts…) will be added as the work progresses.
 
 ## Getting started
 
-Installation instructions will come once the first theme is ready.
+```sh
+sudo ./install.sh
+```
+
+Then pick the theme in *System Settings → Colors & Themes → Global Theme*
+(tick *Desktop and window layout* to get the panel layout).
 
 ## Contributing
 

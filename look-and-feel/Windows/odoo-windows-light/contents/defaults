@@ -1,6 +1,3 @@
-[kcminputrc][Mouse]
-cursorTheme=Breeze_Light
-
 [kdeglobals][General]
 ColorScheme=BreezeLight
 
@@ -10,18 +7,21 @@ Theme=breeze
 [kdeglobals][KDE]
 widgetStyle=Breeze
 
-[kwinrc][DesktopSwitcher]
-LayoutName=org.kde.breeze.desktop
+[kcminputrc][Mouse]
+cursorTheme=breeze_cursors
 
-[kwinrc][WindowSwitcher]
-LayoutName=org.kde.breeze.desktop
+[plasmarc][Theme]
+name=default
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.breeze
 theme=Breeze
 
-[plasmarc][Theme]
-name=kubuntu-light
+[kwinrc][DesktopSwitcher]
+LayoutName=org.kde.breeze.desktop
+
+[kwinrc][WindowSwitcher]
+LayoutName=org.kde.breeze.desktop
 
 [Wallpaper]
 Image=Odoo
