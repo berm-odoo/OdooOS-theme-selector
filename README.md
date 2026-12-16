@@ -20,6 +20,7 @@ assets/                      # Files referenced by the themes (wallpapers, icons
 └── pixmaps/                 # Application menu icon
 docs/
 ├── SHORTCUTS.md             # Keyboard shortcut sets (Windows / macOS-Gnome)
+├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Shortcut sets + odoo-os-shortcuts import tool
 install.sh                   # Installs themes + assets system-wide

@@ -1,0 +1,99 @@
+# Project status
+
+Where Odoo-OS stands (2026-12-16) and what comes next. Target: Kubuntu / Ubuntu
+26.04, KDE Plasma 6.6, Wayland.
+
+## Done
+
+### Global themes
+
+Four Plasma global themes (look-and-feel packages), two layouts × light/dark:
+
+| Theme ID             | Name                          | Colours     | Icons           |
+|----------------------|-------------------------------|-------------|-----------------|
+| `odoo-windows-light` | Odoo Light (Windows)          | BreezeLight | `breeze`        |
+| `odoo-windows-dark`  | Odoo Dark (Windows)           | BreezeDark  | `breeze-dark`   |
+| `odoo-gnome-light`   | Odoo Light (macOS / Gnome)    | BreezeLight | `Papirus-Light` |
+| `odoo-gnome-dark`    | Odoo Dark (macOS / Gnome)     | BreezeDark  | `Papirus-Dark`  |
+
+- **Windows layout**: the two original Odoo themes, copied from the reference
+  machine and harmonized: light and dark identical except colours and icons, Breeze
+  Plasma style everywhere, day/night wallpaper kept, saved popup sizes and other
+  machine-specific state removed.
+- **macOS / Gnome layout**: floating top bar (full-screen Application Dashboard,
+  tray, clock, show desktop) and a floating bottom dock (pinned apps, dodges
+  windows).
+- Both layouts pin the same 10 applications.
+- Every file a theme references (wallpapers, menu icon) is in `assets/`.
+- Icons: GNOME's Adwaita and Ubuntu's Yaru were tested on the machine and rejected;
+  Papirus is the most complete set for Plasma (see
+  [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md)).
+
+Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
+
+### Keyboard shortcuts
+
+- One shared base set plus a set per layout (`shortcuts/base.conf`,
+  `windows.conf`, `gnome.conf`); full tables in [SHORTCUTS.md](SHORTCUTS.md).
+- Gnome set: Meta alone or Meta+W opens the Overview, Meta+A the app launcher,
+  Meta+Space KRunner, Meta+Q closes the window.
+- `odoo-os-shortcuts <layout>` imports a set into a running session (through
+  kglobalaccel over D-Bus) or, with `--config-dir`, into a user's config offline.
+  Shortcuts are never applied automatically: the first-login greeter or a sysadmin
+  imports them.
+- Plasma 6 notes learned the hard way: Meta alone is a normal kglobalaccel key (the
+  Plasma 5 `kwinrc [ModifierOnlyShortcuts]` setting is ignored), and key sequences
+  must be sent to kglobalaccel as 4 ints or KWin aborts.
+
+### Install script (`install.sh`)
+
+- `sudo ./install.sh`: system-wide into `/usr/share` and `/usr/bin`; also
+  apt-installs the packages the themes need (`papirus-icon-theme`).
+- `./install.sh --user`: current user only (`~/.local/share`, `~/.local/bin`), no
+  sudo; theme paths are rewritten to the user's copies of the assets; missing
+  packages only produce a warning.
+- `./install.sh --prefix DIR`: staging / packaging.
+- Installs the themes, assets, shortcut sets and the `odoo-os-shortcuts` tool;
+  applies nothing.
+
+### Tested on the test machine
+
+On a freshly installed machine: system-wide install, Odoo Dark (macOS / Gnome)
+applied with its layout, Gnome shortcuts imported, Papirus installed by the script.
+
+### Open issues
+
+- The launcher's Favorites are empty on a fresh install (the layout ships no
+  default favorites).
+- Under the dark themes, app windows (Dolphin, System Settings) stay light inside;
+  only the title bar turns dark. Still to investigate.
+- Papirus folders are blue, not Odoo purple (`papirus-folders` is not in the Ubuntu
+  archive).
+- The old provisioning themes `odoo-light` / `odoo-dark` stay installed next to
+  the new ones.
+
+## Plan
+
+1. **Port the install script to Python.** Same modes (system-wide, `--user`,
+   `--prefix`) and behaviour as `install.sh`, sharing code with
+   `odoo-os-shortcuts`.
+2. **Make the script a selector.** Besides installing, it applies a choice for the
+   current user:
+
+   | Choice              | Theme applied                                        | Shortcuts |
+   |---------------------|------------------------------------------------------|-----------|
+   | `windows-light`     | `odoo-windows-light`                                 | Windows   |
+   | `windows-dark`      | `odoo-windows-dark`                                  | Windows   |
+   | `windows-autosync`  | light/dark following the time of day (Plasma's automatic theme switching) | Windows   |
+   | `gnome-light`       | `odoo-gnome-light`                                   | Gnome     |
+   | `gnome-dark`        | `odoo-gnome-dark`                                    | Gnome     |
+   | `gnome-autosync`    | light/dark following the time of day                 | Gnome     |
+
+   Applying a choice sets the global theme with its layout and imports the
+   matching shortcut set.
+3. **Qt front end.** A small Qt app over the selector: preview of each choice, one
+   click to apply. Meant to become the first-login greeter, where each user picks
+   their theme, layout and shortcuts.
+4. **Debian package.** Ship everything as a `.deb`: themes, assets, shortcut sets,
+   the selector and the Qt app, with `papirus-icon-theme` as a dependency instead
+   of the script installing it.
