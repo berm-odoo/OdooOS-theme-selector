@@ -23,7 +23,8 @@ docs/
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Plasma shortcut schemes (Windows / macOS-Gnome)
-odooos-theme-selector        # Installs themes + assets system-wide (root)
+odooos-theme-selector        # Installs and applies the themes + shortcuts (root)
+odooos_theme_selector/       # Its Python code
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
 │   ├── odoo-windows-light/  # Global theme "Odoo Light (Windows)"
@@ -54,9 +55,18 @@ sudo ./odooos-theme-selector                     # system-wide, for all users (/
 sudo ./odooos-theme-selector --prefix ~/staging  # into another directory, for packaging/tests
 ```
 
-Keyboard shortcuts are installed but not applied: load a scheme in *System Settings →
-Keyboard → Shortcuts → Load Scheme…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)*
-(see `docs/SHORTCUTS.md`).
+Then apply a theme from your own Plasma session. This sets the global theme with
+its panel layout and the matching keyboard shortcuts:
+
+```sh
+./odooos-theme-selector list                          # windows-light, windows-dark, gnome-light, gnome-dark
+sudo ./odooos-theme-selector apply gnome-dark         # for the user who ran sudo
+sudo ./odooos-theme-selector apply windows-light --user alice   # for another logged-in user
+```
+
+The shortcut schemes can also be loaded by hand in *System Settings → Keyboard →
+Shortcuts → Load Scheme…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)* (see
+`docs/SHORTCUTS.md`).
 
 The macOS / Gnome themes use the Papirus icons (`papirus-icon-theme`); the script
 installs the package with apt when it is missing.

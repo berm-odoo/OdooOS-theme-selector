@@ -9,9 +9,9 @@ Decisions so far:
   both scheme files.
 - **Screenshots: keep both tools**: Flameshot on `Print`, Spectacle on `Meta+Shift+S`.
 - **Delivery: Plasma shortcut schemes**: `odooos-theme-selector` installs one
-  scheme per layout, nothing is applied automatically. Users (or sysadmins) load
-  one in System Settings; the selector will apply it in a later step. A user's
-  other shortcuts are always kept.
+  scheme per layout. `odooos-theme-selector apply <choice>` loads the matching
+  one together with the theme; it can also be loaded by hand in System Settings.
+  A user's other shortcuts are always kept.
 
 `Meta` = the Windows / Super key. ✅ = already the Plasma default, nothing to do.
 
@@ -69,8 +69,8 @@ Decisions so far:
 
 ## 5. Delivery
 
-No automatic switching yet. The goal is a first-login greeter where users choose
-their theme, layout and shortcut set; until then, a scheme is loaded by hand.
+The goal is a first-login greeter where users choose their theme, layout and
+shortcut set. Until then, `odooos-theme-selector apply` or System Settings.
 
 - `shortcuts/odoo-windows.kksrc` and `shortcuts/odoo-gnome.kksrc` are Plasma
   shortcut schemes (the format of *Export Scheme* in System Settings), named
@@ -83,11 +83,17 @@ their theme, layout and shortcut set; until then, a scheme is loaded by hand.
 
 ### Loading a scheme
 
-*System Settings → Keyboard → Shortcuts → Load Scheme…*, pick *Odoo (Windows)* or
-*Odoo (macOS / Gnome)*, then *Apply*. Only the actions in the scheme change.
+- **With the theme**: `sudo odooos-theme-selector apply gnome-dark` (or another
+  choice) applies the global theme, then loads the matching scheme into the
+  session of the user who ran sudo (`--user NAME` for another logged-in user).
+  Plasma has no command-line way to load a scheme, so the selector reads the
+  `.kksrc` file and sends each shortcut to kglobalaccel over D-Bus (with
+  `busctl`). It reports actions it skipped (app not installed or never started)
+  or could not set; the latter makes it exit with status 1.
+- **By hand**: *System Settings → Keyboard → Shortcuts → Load Scheme…*, pick
+  *Odoo (Windows)* or *Odoo (macOS / Gnome)*, then *Apply*.
 
-Plasma has no command-line way to load a scheme: for now it is done per user,
-in their own session.
+Either way, only the actions in the scheme change.
 
 ## 6. Conflicts found on the test machine
 

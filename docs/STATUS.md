@@ -39,9 +39,9 @@ Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
 - Gnome set: Meta alone or Meta+W opens the Overview, Meta+A the app launcher,
   Meta+Space KRunner, Meta+Q closes the window.
 - Installed into `/usr/share/kcmkeys/`, they show up in *System Settings → Keyboard
-  → Shortcuts → Load Scheme*. Shortcuts are never applied automatically; Plasma has
-  no command-line way to load a scheme. This replaces the `odoo-os-shortcuts` import
-  tool and its own `.conf` format.
+  → Shortcuts → Load Scheme*. `odooos-theme-selector apply` loads the matching one
+  with the theme. This replaces the `odoo-os-shortcuts` import tool and its own
+  `.conf` format.
 - Plasma 6 notes learned the hard way: Meta alone is a normal kglobalaccel key (the
   Plasma 5 `kwinrc [ModifierOnlyShortcuts]` setting is ignored), and key sequences
   must be sent to kglobalaccel as 4 ints or KWin aborts.
@@ -56,6 +56,9 @@ it installs packages with apt; the `--user` mode of `install.sh` is gone.
 - `sudo ./odooos-theme-selector --prefix DIR`: staging / packaging (also installs the packages).
 - Installs the themes, assets and shortcut schemes; applies nothing. Removes the
   `odoo-os-shortcuts` tool and its sets left by older versions.
+- `sudo ./odooos-theme-selector apply <choice>`: applies a global theme with its
+  layout (`plasma-apply-lookandfeel --resetLayout`) and the matching shortcut
+  scheme, in the Plasma session of the user who ran sudo (or `--user NAME`).
 
 ### Tested on the test machine
 
@@ -82,8 +85,9 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
      `--user` mode is dropped.
    - Done: the `odoo-os-shortcuts` script is replaced by two Plasma shortcut
      schemes (`.kksrc`), installed by `odooos-theme-selector`.
-2. **Make the script a selector.** Besides installing, it applies a choice for the
-   current user:
+2. **Make the script a selector.** In progress: `apply` works for the four
+   light / dark choices (tested on the test machine); the `-autosync` choices are
+   left. Besides installing, it applies a choice for the current user:
 
    | Choice              | Theme applied                                        | Shortcuts |
    |---------------------|------------------------------------------------------|-----------|
@@ -96,7 +100,7 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
 
    Applying a choice sets the global theme with its layout and loads the
    matching shortcut scheme. Plasma has no command-line way to load a scheme, so
-   the selector will read the `.kksrc` file and send its shortcuts to kglobalaccel
+   the selector reads the `.kksrc` file and sends its shortcuts to kglobalaccel
    over D-Bus.
 3. **Qt front end.** A small Qt app over the selector: preview of each choice, one
    click to apply. Meant to become the first-login greeter, where each user picks
