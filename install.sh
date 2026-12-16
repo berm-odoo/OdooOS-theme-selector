@@ -1,14 +1,26 @@
 #!/bin/sh
 # Install Odoo-OS global themes and the assets they reference.
-# Usage: sudo ./install.sh [--prefix /usr]
+#
+#   sudo ./install.sh            system-wide, into /usr/share (all users)
+#   ./install.sh --user          current user only, into ~/.local/share (no sudo)
+#   ./install.sh --prefix DIR    into DIR/share, paths in the themes unchanged
+#                                (staging / packaging / tests)
 set -eu
 
-usage() { echo "Usage: sudo $0 [--prefix DIR]   (default prefix: /usr)"; }
+usage() {
+    cat <<EOF
+Usage: sudo $0              install system-wide (/usr/share)
+       $0 --user            install for the current user only (~/.local/share)
+       $0 --prefix DIR      install into DIR/share (themes keep /usr/share paths)
+EOF
+}
 die() { echo "install.sh: $*" >&2; exit 1; }
 
 PREFIX=/usr
+USER_MODE=0
 while [ $# -gt 0 ]; do
     case "$1" in
+        --user)     USER_MODE=1; shift ;;
         --prefix)   [ $# -ge 2 ] && [ -n "$2" ] || { usage >&2; die "--prefix needs a directory"; }
                     PREFIX="$2"; shift 2 ;;
         --prefix=*) PREFIX="${1#--prefix=}"; [ -n "$PREFIX" ] || die "--prefix needs a directory"; shift ;;
@@ -16,13 +28,24 @@ while [ $# -gt 0 ]; do
         *)          usage >&2; die "unknown argument: $1" ;;
     esac
 done
-SHARE="$PREFIX/share"
+
+# Where the themes look for their assets once installed.
+SYSTEM_SHARE=/usr/share
+if [ "$USER_MODE" = 1 ]; then
+    [ "$PREFIX" = /usr ] || die "--user and --prefix cannot be combined"
+    [ "$(id -u)" != 0 ] || die "--user installs for the user running it: do not use sudo"
+    SHARE="${XDG_DATA_HOME:-$HOME/.local/share}"
+    TARGET_SHARE="$SHARE"            # rewrite /usr/share paths to the user's data dir
+else
+    SHARE="$PREFIX/share"
+    TARGET_SHARE="$SYSTEM_SHARE"     # themes keep pointing at /usr/share
+fi
 REPO="$(cd "$(dirname "$0")" && pwd)"
 
 # Fail early with a clear message instead of halfway through the copy.
-probe="$PREFIX"
+probe="$SHARE"
 while [ ! -e "$probe" ]; do probe="$(dirname "$probe")"; done
-[ -w "$probe" ] || die "cannot write to $probe (run with sudo?)"
+[ -w "$probe" ] || die "cannot write to $probe (run with sudo, or use --user)"
 
 install_dir() { # <src> <dest>: replace dest with a copy of src
     rm -rf "$2"
@@ -31,15 +54,32 @@ install_dir() { # <src> <dest>: replace dest with a copy of src
     chmod -R u=rwX,go=rX "$2"
 }
 
-# Assets (paths are hard-coded in the themes; keep them in sync)
+# Point an installed theme at assets under $TARGET_SHARE instead of /usr/share.
+relocate_theme() { # <installed theme dir>
+    [ "$TARGET_SHARE" != "$SYSTEM_SHARE" ] || return 0
+    esc=$(printf '%s' "$TARGET_SHARE" | sed 's/[\\|&]/\\&/g')
+    for f in "$1"/contents/layouts/*.js; do
+        [ -f "$f" ] || continue
+        sed -i \
+            -e "s|$SYSTEM_SHARE/backgrounds/odoo/|$esc/backgrounds/odoo/|g" \
+            -e "s|$SYSTEM_SHARE/pixmaps/taskbar-menu-icon.png|$esc/pixmaps/taskbar-menu-icon.png|g" \
+            "$f"
+    done
+}
+
+# Assets (paths are hard-coded in the themes; keep them in sync with relocate_theme)
 install_dir "$REPO/assets/backgrounds/odoo" "$SHARE/backgrounds/odoo"   # desktop wallpaper (light/dark)
 install_dir "$REPO/assets/wallpapers/Odoo"  "$SHARE/wallpapers/Odoo"    # [Wallpaper] Image=Odoo
-install -D -m 644 "$REPO/assets/pixmaps/taskbar-menu-icon.png" "$SHARE/pixmaps/taskbar-menu-icon.png"
+mkdir -p "$SHARE/pixmaps"
+cp "$REPO/assets/pixmaps/taskbar-menu-icon.png" "$SHARE/pixmaps/taskbar-menu-icon.png"
+chmod 644 "$SHARE/pixmaps/taskbar-menu-icon.png"
 
 # Global themes
 for theme in "$REPO"/look-and-feel/*/odoo-*/; do
     [ -f "$theme/metadata.json" ] || continue
     name="$(basename "$theme")"
     install_dir "$theme" "$SHARE/plasma/look-and-feel/$name"
+    relocate_theme "$SHARE/plasma/look-and-feel/$name"
     echo "Installed global theme: $name"
 done
+echo "Installed into $SHARE"

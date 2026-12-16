@@ -45,9 +45,14 @@ install scripts…) will be added as the work progresses.
 ## Getting started
 
 ```sh
-sudo ./install.sh                 # installs into /usr
-./install.sh --prefix ~/test-root # or into another directory (no sudo needed)
+sudo ./install.sh                 # system-wide, for all users (/usr/share)
+./install.sh --user               # current user only, no sudo (~/.local/share)
+./install.sh --prefix ~/staging   # into another directory, for packaging/tests
 ```
+
+With `--user`, the wallpaper and menu icon are installed next to the themes and
+the themes are rewritten to use them. A per-user theme takes precedence over the
+system-wide one with the same name.
 
 Then pick the theme in *System Settings → Colors & Themes → Global Theme*
 (tick *Desktop and window layout* to get the panel layout).

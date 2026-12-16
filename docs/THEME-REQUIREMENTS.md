@@ -97,7 +97,10 @@ desktop icon positions (`ItemGeometries*`), saved schedules.
 ## 6. Everything in the repo
 
 Every file a theme references must live in this repository and be installed
-by `install.sh`. Hard-coded paths and where they come from:
+by `install.sh`. Hard-coded paths and where they come from (with
+`install.sh --user`, `/usr/share` becomes `~/.local/share` and the layout scripts
+are rewritten accordingly; a new hard-coded asset path must be added to
+`relocate_theme` in `install.sh`):
 
 | Installed path                              | Repo source                     |
 |---------------------------------------------|---------------------------------|
