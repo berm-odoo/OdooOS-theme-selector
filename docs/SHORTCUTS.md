@@ -1,14 +1,15 @@
-# Keyboard shortcuts — proposal
+# Keyboard shortcuts
 
-> **Status: draft for review.** Nothing below is implemented yet. Mark changes
-> directly in this file, then we build it.
+> The source of truth is `shortcuts/*.conf`; keep these tables in sync when a
+> key changes. Key choices are still open for review.
 
 Decisions so far:
 - **Different sets per layout**: Windows themes get Windows-style keys, macOS / Gnome
   themes get Gnome / macOS-style keys. A shared base is identical in both.
 - **Screenshots: keep both tools**: Flameshot on `Print`, Spectacle on `Meta+Shift+S`.
-- **Delivery: system default**: installed for every user; a user's own changes
-  are kept.
+- **Delivery: manual import**: `install.sh` installs the sets, nothing is applied
+  automatically. Sysadmins import a set per user; a first-login greeter will let
+  users choose later. A user's other shortcuts are always kept.
 
 `Meta` = the Windows / Super key. ✅ = already the Plasma default, nothing to do.
 
@@ -35,7 +36,7 @@ Decisions so far:
 | App menu (Kickoff)         | `Meta` (alone), `Alt+F1` | ✅ Start menu                           |
 | Show desktop               | `Meta+D`                 | ✅                                      |
 | Task view (Overview)       | `Meta+Tab`               | Windows "Task view"; replaces the Plasma default (window switcher) |
-| Run dialog (KRunner)       | `Meta+R`                 |                                         |
+| Run dialog (KRunner)       | `Meta+R`                 | Spectacle region recording keeps `Meta+Shift+R` |
 | Maximise                   | `Meta+Up`                | Windows; replaces "tile to top"         |
 | Minimise                   | `Meta+Down`              | Windows; replaces "tile to bottom"      |
 | Snap left / right          | `Meta+Left/Right`        | ✅                                      |
@@ -64,19 +65,44 @@ Decisions so far:
 - The easter-egg shortcut on the test machine (`Meta+Ctrl+Alt+Shift+O`) is a
   personal shortcut and stays out of the repo.
 
-## 5. How it will be delivered (to build after review)
+## 5. Delivery
 
-Plasma global themes cannot carry shortcuts, so each layout gets a shortcut file
-(`shortcuts/windows.conf`, `shortcuts/gnome.conf`, plus `shortcuts/base.conf`):
+No automatic switching. The goal is a first-login greeter where users choose
+their theme, layout and shortcut set; until then, sysadmins import a set by hand.
 
-- `install.sh` installs them; new users get the base + Windows set by default.
-- A small helper (`odoo-os-shortcuts <layout>`) applies a set for the current
-  user. It only touches the shortcuts listed in the files and keeps everything
-  else the user changed.
-- Switching from a Windows theme to a Gnome theme should also switch the keys.
-  Plasma has no "theme applied" hook, so a user systemd unit watches
-  `~/.config/kdeglobals` (where Plasma records `LookAndFeelPackage`) and runs the
-  helper when the Odoo layout changes. To be validated on the test machine.
-- Changing these shortcuts goes through `kglobalacceld`, Plasma's shortcut
-  service, which keeps its own copy in memory: the helper stops it, writes the
-  keys, then starts it again (about a second without global shortcuts).
+- `shortcuts/base.conf`, `shortcuts/windows.conf`, `shortcuts/gnome.conf`: the sets.
+  Every action changed by one layout file must also be listed in the other, so
+  importing a set fully replaces the previous one.
+- `shortcuts/odoo-os-shortcuts <windows|gnome>` imports *base + layout* (installed
+  by `install.sh` as `odoo-os-shortcuts`). Only the listed actions are touched;
+  everything else the user changed is kept.
+  - **Live** (default, run as the logged-in user): changed through Plasma's
+    shortcut service over D-Bus, active immediately. On Plasma 6 Wayland that
+    service lives inside KWin, so it cannot be restarted and its file cannot be
+    edited while the session runs.
+  - **Offline** (`--config-dir DIR`): writes the config files of a user who is not
+    logged in, or of `/etc/skel/.config` for new accounts. Active at next login.
+
+### Usage
+
+```sh
+odoo-os-shortcuts --list                                  # available sets
+odoo-os-shortcuts gnome                                   # logged-in user, applies now
+sudo odoo-os-shortcuts windows --config-dir /home/alice/.config   # alice, next login
+sudo odoo-os-shortcuts windows --config-dir /etc/skel/.config     # new accounts
+```
+
+Run as root for another user's `~/.config`, the files are given back to that
+user. Live mode reports actions it could not set (for example an app that is not
+installed) and exits with status 1.
+
+## 6. Conflicts found on the test machine
+
+- `Meta+Q` opens the Activity switcher and `Meta+A` cycles activities: the Gnome
+  set clears both, the Windows set restores them.
+- Konsole `Ctrl+Alt+T`, Dolphin `Meta+E`, System Settings `Meta+I` and Spectacle
+  `Meta+Shift+S` are already defaults; the base set pins them anyway.
+- `Meta+R` is Spectacle's region recording by default: the Windows set leaves it
+  `Meta+Shift+R` only, the Gnome set restores both.
+- Spectacle also takes `Print` by default: the base set removes it, so `Print`
+  goes to Flameshot.

@@ -19,7 +19,9 @@ assets/                      # Files referenced by the themes (wallpapers, icons
 ├── wallpapers/Odoo/         # Wallpaper package "Odoo"
 └── pixmaps/                 # Application menu icon
 docs/
+├── SHORTCUTS.md             # Keyboard shortcut sets (Windows / macOS-Gnome)
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
+shortcuts/                   # Shortcut sets + odoo-os-shortcuts import tool
 install.sh                   # Installs themes + assets system-wide
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
@@ -49,6 +51,9 @@ sudo ./install.sh                 # system-wide, for all users (/usr/share)
 ./install.sh --user               # current user only, no sudo (~/.local/share)
 ./install.sh --prefix ~/staging   # into another directory, for packaging/tests
 ```
+
+Keyboard shortcuts are installed but not applied; import a set with
+`odoo-os-shortcuts windows` or `odoo-os-shortcuts gnome` (see `docs/SHORTCUTS.md`).
 
 With `--user`, the wallpaper and menu icon are installed next to the themes and
 the themes are rewritten to use them. A per-user theme takes precedence over the

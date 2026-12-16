@@ -5,6 +5,9 @@
 #   ./install.sh --user          current user only, into ~/.local/share (no sudo)
 #   ./install.sh --prefix DIR    into DIR/share, paths in the themes unchanged
 #                                (staging / packaging / tests)
+#
+# Also installs the keyboard shortcut sets and the odoo-os-shortcuts tool
+# (into /usr/bin, ~/.local/bin or DIR/bin). Shortcuts are not applied.
 set -eu
 
 usage() {
@@ -35,9 +38,11 @@ if [ "$USER_MODE" = 1 ]; then
     [ "$PREFIX" = /usr ] || die "--user and --prefix cannot be combined"
     [ "$(id -u)" != 0 ] || die "--user installs for the user running it: do not use sudo"
     SHARE="${XDG_DATA_HOME:-$HOME/.local/share}"
+    BIN="$HOME/.local/bin"
     TARGET_SHARE="$SHARE"            # rewrite /usr/share paths to the user's data dir
 else
     SHARE="$PREFIX/share"
+    BIN="$PREFIX/bin"
     TARGET_SHARE="$SYSTEM_SHARE"     # themes keep pointing at /usr/share
 fi
 REPO="$(cd "$(dirname "$0")" && pwd)"
@@ -82,4 +87,15 @@ for theme in "$REPO"/look-and-feel/*/odoo-*/; do
     relocate_theme "$SHARE/plasma/look-and-feel/$name"
     echo "Installed global theme: $name"
 done
+# Keyboard shortcut sets + import tool (not applied: run odoo-os-shortcuts <layout>)
+rm -rf "$SHARE/odoo-os/shortcuts"
+mkdir -p "$SHARE/odoo-os/shortcuts"
+cp "$REPO"/shortcuts/*.conf "$SHARE/odoo-os/shortcuts/"
+chmod 755 "$SHARE/odoo-os" "$SHARE/odoo-os/shortcuts"
+chmod 644 "$SHARE/odoo-os/shortcuts/"*.conf
+mkdir -p "$BIN"
+cp "$REPO/shortcuts/odoo-os-shortcuts" "$BIN/odoo-os-shortcuts"
+chmod 755 "$BIN/odoo-os-shortcuts"
+echo "Installed shortcut sets: $(cd "$SHARE/odoo-os/shortcuts" && ls *.conf | sed 's/\.conf$//' | grep -v '^base$' | tr '\n' ' ')(import with: odoo-os-shortcuts <layout>)"
+
 echo "Installed into $SHARE"
