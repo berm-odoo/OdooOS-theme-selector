@@ -25,12 +25,12 @@ look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
 │   ├── odoo-windows-light/  # Global theme "Odoo Light (Windows)"
 │   └── odoo-windows-dark/   # Global theme "Odoo Dark (Windows)"
-└── Gnome/
+└── Gnome/                   # macOS / Gnome-style layout (top bar + dock)
+    ├── odoo-gnome-light/    # Global theme "Odoo Light (macOS / Gnome)"
+    ├── odoo-gnome-dark/     # Global theme "Odoo Dark (macOS / Gnome)"
     └── Docs/
-        └── Manual_Layout/   # Reference screenshots of a manually configured layout
+        └── Manual_Layout/   # Reference screenshots of the manually configured layout
 ```
-
-Planned: default light / dark global themes for a **macOS / Gnome**-style layout.
 
 More directories (KDE Plasma global themes, color schemes, icons, wallpapers, SDDM,
 install scripts…) will be added as the work progresses.

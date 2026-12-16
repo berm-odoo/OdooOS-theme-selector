@@ -1,8 +1,27 @@
 # Global theme requirements
 
-Rules every Odoo-OS global theme must follow. The Windows-style themes
-(`look-and-feel/Windows/`) are the reference; the upcoming **macOS / Gnome**-style
-themes must reproduce the same content with their own layout.
+Rules every Odoo-OS global theme must follow. Two layouts exist, each as a
+light and a dark theme:
+
+| Layout        | Folder                    | Themes                                    |
+|---------------|---------------------------|-------------------------------------------|
+| Windows       | `look-and-feel/Windows/`  | `odoo-windows-light`, `odoo-windows-dark` |
+| macOS / Gnome | `look-and-feel/Gnome/`    | `odoo-gnome-light`, `odoo-gnome-dark`     |
+
+Both layouts carry the same content (shortcuts, menu, wallpaper, styles); only
+the panel arrangement differs.
+
+## 0. Layouts
+
+**Windows**: a single bottom taskbar, height 52, full width: app menu, pager,
+pinned apps, tray, clock, show desktop.
+
+**macOS / Gnome** (reference: `look-and-feel/Gnome/Docs/Manual_Layout/`):
+- Top bar: floating, full width, always visible, height 40.
+  App menu | flexible spacer | margins separator, tray, clock, show desktop.
+  No pager.
+- Bottom dock: floating, centred, fit content, *dodge windows*, height 70.
+  Pinned apps only (icon task manager).
 
 ## 1. Light / dark pairs are identical except for colours
 
@@ -25,7 +44,8 @@ Everything else is shared:
 | `[kwinrc][DesktopSwitcher]` / `[WindowSwitcher]`  | `org.kde.breeze.desktop`  |
 | `[Wallpaper] Image`                               | `Odoo`                    |
 
-Naming: ID `odoo-<layout>-<light|dark>`, display name `Odoo <Light|Dark> (<Layout>)`.
+Naming: ID `odoo-<layout>-<light|dark>`, display name `Odoo <Light|Dark> (<Layout>)`
+(`windows` → `Windows`, `gnome` → `macOS / Gnome`).
 
 ## 2. Taskbar / dock shortcuts
 

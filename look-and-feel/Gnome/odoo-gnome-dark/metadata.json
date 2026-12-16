@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "besysadmin@odoo.com",
+                "Name": "Belgium System Administrators"
+            }
+        ],
+        "Description": "Default Odoo-OS dark theme, macOS / Gnome-style layout (top bar + dock)",
+        "Id": "odoo-gnome-dark",
+        "License": "",
+        "Name": "Odoo Dark (macOS / Gnome)",
+        "Website": "odoo.com"
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;",
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-MainScript": "default"
+}
