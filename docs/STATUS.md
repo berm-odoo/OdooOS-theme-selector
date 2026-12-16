@@ -91,12 +91,48 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
 
 ### Open issues
 
-- The launcher's Favorites are empty on a fresh install (the layout ships no
-  default favorites).
+Desktop:
+- The launcher's Favorites are empty on a fresh install: both layouts set
+  `favoritesPortedToKAstats=true` with no favorites, so Plasma imports none
+  (plan step 6).
+- The wallpapers only exist in 1920x1080 and are drawn with `FillMode=0`
+  (stretch): distorted on 16:10 screens, blurry on HiDPI ones (plan step 5).
+- The pinned apps assume software the package does not depend on: five system-wide
+  Flatpaks (Discord, ONLYOFFICE, Spotify, Joplin, Kooha, by their
+  `/var/lib/flatpak/...` path), Google Chrome and RustDesk. A missing one leaves a
+  dead launcher; a per-user Flatpak (`~/.local/share/flatpak`) is not matched.
 - Papirus folders are blue, not Odoo purple (`papirus-folders` is not in the Ubuntu
   archive).
 - The old provisioning themes `odoo-light` / `odoo-dark` stay installed next to
   the new ones.
+
+Selector and window:
+- Applying resets the user's panels (`--resetLayout`): their own widgets are lost.
+  The window says so; the command does not.
+- Shortcuts of an app that is not installed or has never been started (Flameshot,
+  for example, which is not a dependency) are skipped. They are reported, but
+  applying again after starting the app is the only fix.
+- There is no undo: applying a theme does not keep the previous shortcuts, and
+  removing the package leaves the user's settings pointing at themes and
+  wallpapers that no longer exist.
+- The window is in English only.
+
+Not tested yet:
+- Automatic switching at sunset (only daytime so far).
+- The first-login window at a real graphical login of a *new* user (tested:
+  existing user with the marker removed, and a new user in a headless session).
+- Several screens (the layouts are built for one), X11 sessions (the target is
+  Wayland), HiDPI scaling.
+
+Package:
+- lintian: no man pages for the two commands; the PDF is not registered with
+  doc-base.
+- Not in an apt repository and not signed: every update is a manual
+  `apt install ./….deb`.
+- The `install` subcommand is now a developer tool; its error hints still say
+  `sudo odooos-theme-selector` instead of the package.
+- `docs/THEME-REQUIREMENTS.md` still says `odooos-theme-selector` installs Papirus
+  (the package depends on it now).
 
 ## Plan
 
@@ -199,3 +235,47 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
      copyright file is fixed: `debian/copyright`, MIT, BE SysAdmins Team.
    - To decide: what becomes of the `install` subcommand once the package exists
      (its error hints still say `sudo odooos-theme-selector`).
+
+Next steps, in no particular order:
+
+5. **Wallpapers for 16:10 screens.** Today both wallpaper packages
+   (`assets/backgrounds/odoo/`: desktop, day/night; `assets/wallpapers/Odoo/`:
+   lock screen) hold only `1920x1080.png` in `images/` and `images_dark/`, and
+   the layouts stretch it (`FillMode=0`).
+   - Get 1920x1200 light and dark versions from the original artwork, not
+     stretched or cropped from 1920x1080: the logo and the "Prevent Croissantage"
+     text must keep their place.
+   - Add them as `contents/images/1920x1200.png` and
+     `contents/images_dark/1920x1200.png` in both packages. Plasma picks the
+     image whose size is closest to the screen's, so nothing else has to point at
+     them, and `debian/odooos-theme-selector.install` already copies the whole
+     directories.
+   - Decide the fill mode for other ratios (ultrawide, 4:3): keep stretch, or
+     switch to `FillMode=2` (scaled and cropped) in the four layout scripts and
+     THEME-REQUIREMENTS.
+   - Optional: larger sizes (2560x1600, 3840x2160) so HiDPI screens are sharp.
+   - Test on the test machine at 1920x1080 and 1920x1200 (`kscreen-doctor`):
+     desktop by day and by night, lock screen, both layouts. Users who already
+     applied a theme pick up the new sizes with the package update, without
+     applying again (the wallpaper setting points at the package directory).
+
+6. **Favorites in the launcher.** Kickoff (Windows) and the Application
+   Dashboard (macOS / Gnome) keep favorites in Plasma's activity database
+   (KActivities stats), not in their config. They import their `favorites`
+   setting into it once, on first load, unless `favoritesPortedToKAstats` is
+   true. Both layouts set it to true without listing any, hence the empty
+   Favorites.
+   - Decide the list (for example System Settings, Dolphin, Konsole, Chrome,
+     ONLYOFFICE, Discover) and its order. Use the same apps in both layouts
+     (THEME-REQUIREMENTS requirement 2 does this for the pinned apps).
+   - In the four layout scripts: write `favorites` (comma-separated
+     `applications:…desktop` entries) and drop `favoritesPortedToKAstats=true`.
+   - First check on the test machine that the import works from a layout script
+     in Plasma 6.6, and what applying a theme again does to a user's favorites.
+     The import may add the defaults back, or duplicate them, every time
+     `--resetLayout` creates a new launcher. Favorites are shared by every
+     launcher of the user, so switching layout should keep them.
+   - The Flatpak apps need the same care as the pinned apps: their
+     `.desktop` names, and what happens when they are not installed.
+   - Add the list to THEME-REQUIREMENTS, and test a fresh user, applying again,
+     and switching between the two layouts.
