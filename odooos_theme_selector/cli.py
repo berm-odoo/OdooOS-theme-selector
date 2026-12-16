@@ -101,7 +101,8 @@ def run_subcommand(arguments: argparse.Namespace) -> bool:
         install_everything(arguments.prefix)
         return True
     user_session = UserSession.find_running_session(find_user_to_apply_for(arguments.user_name))
-    return apply_theme_choice(THEME_CHOICES[arguments.choice], user_session)
+    shortcut_report = apply_theme_choice(THEME_CHOICES[arguments.choice], user_session)
+    return not shortcut_report.failed_assignments
 
 
 def main(command_line_arguments: list[str] | None = None) -> int:

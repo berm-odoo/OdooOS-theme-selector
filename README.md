@@ -25,7 +25,8 @@ docs/
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Plasma shortcut schemes (Windows / macOS-Gnome)
 odooos-theme-selector        # Installs (root) and applies (any user) the themes + shortcuts
-odooos_theme_selector/       # Its Python code
+odooos-theme-selector-gui    # The same choices in a window (Qt / Kirigami)
+odooos_theme_selector/       # Their Python code (gui/: the window)
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
 │   ├── odoo-windows-light/  # Global theme "Odoo Light (Windows)"
@@ -65,6 +66,13 @@ keyboard shortcuts:
 ./odooos-theme-selector apply gnome-dark              # for yourself
 ./odooos-theme-selector apply gnome-autosync          # light by day, dark by night
 sudo ./odooos-theme-selector apply windows-light --user alice   # for another logged-in user
+```
+
+Or pick them in a window, with a preview of each layout (needs `python3-pyqt6`,
+`python3-pyqt6.qtquick` and `qml6-module-org-kde-kirigami`, already on Kubuntu):
+
+```sh
+./odooos-theme-selector-gui
 ```
 
 The `-autosync` choices turn on Plasma's automatic theme switching with the

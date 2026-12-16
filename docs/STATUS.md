@@ -132,7 +132,18 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
    daytime so far).
 3. **Qt front end.** A small Qt app over the selector: preview of each choice, one
    click to apply. Meant to become the first-login greeter, where each user picks
-   their theme, layout and shortcuts.
+   their theme, layout and shortcuts. In progress on branch `qt-app`.
+   - Done: `odooos-theme-selector-gui` (PyQt6 + Kirigami, both already on
+     Kubuntu). Two layout cards with the theme's own preview (light or dark,
+     following the appearance), Light / Dark / Automatic, Apply. It starts on the
+     user's current choice, applies in the background, and reports success, unset
+     shortcuts or errors in the window. Runs as the user, no root.
+   - Tested on the test machine, driven over AT-SPI: Windows Light, macOS / Gnome
+     Automatic and Dark applied from the window; a missing theme shows the error.
+     The accessibility "Press" and "Toggle" actions both select a choice.
+   - Next: a `.desktop` file (app icon and name in the menu and task manager),
+     installing the app with the selector, then the first-login autostart that
+     opens it once per user.
 4. **Debian package.** Ship everything as a `.deb`: themes, assets, shortcut sets,
    the selector and the Qt app, with `papirus-icon-theme` as a dependency instead
    of the script installing it.

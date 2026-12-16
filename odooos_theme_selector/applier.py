@@ -6,7 +6,7 @@ from .errors import SelectorError
 from .installer import REPOSITORY_ROOT
 from .kglobalaccel import KGlobalAccelClient, ShortcutApplyReport
 from .shortcut_schemes import read_shortcut_scheme
-from .theme_choices import ThemeChoice
+from .theme_choices import THEME_CHOICES, ThemeChoice
 from .user_session import UserSession
 
 REPOSITORY_SHORTCUTS_DIRECTORY = REPOSITORY_ROOT / "shortcuts"
@@ -18,6 +18,21 @@ def apply_global_theme_with_layout(user_session: UserSession, look_and_feel_pack
     if theme_apply.returncode != 0:
         raise SelectorError(f"could not apply global theme {look_and_feel_package_name}: {(theme_apply.stderr or theme_apply.stdout).strip()}")
     print(f"Applied global theme {look_and_feel_package_name} with its layout for {user_session.user_name}")
+
+
+def read_user_kdeglobals_entry(user_session: UserSession, key: str) -> str:
+    """A [KDE] entry of the user's kdeglobals, with Plasma's defaults applied; empty when unset."""
+    config_read = user_session.run_command(["kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", key])
+    return config_read.stdout.strip() if config_read.returncode == 0 else ""
+
+
+def find_current_theme_choice(user_session: UserSession) -> ThemeChoice | None:
+    """The choice matching what the user has now; None for a theme that is not one of ours."""
+    if read_user_kdeglobals_entry(user_session, "AutomaticLookAndFeel") == "true":
+        light_and_dark_pair = (read_user_kdeglobals_entry(user_session, "DefaultLightLookAndFeel"), read_user_kdeglobals_entry(user_session, "DefaultDarkLookAndFeel"))
+        return next((theme_choice for theme_choice in THEME_CHOICES.values() if theme_choice.follows_time_of_day and (theme_choice.light_look_and_feel_package_name, theme_choice.dark_look_and_feel_package_name) == light_and_dark_pair), None)
+    current_look_and_feel_package_name = read_user_kdeglobals_entry(user_session, "LookAndFeelPackage")
+    return next((theme_choice for theme_choice in THEME_CHOICES.values() if not theme_choice.follows_time_of_day and theme_choice.look_and_feel_package_name_to_apply == current_look_and_feel_package_name), None)
 
 
 def write_user_kdeglobals_entry(user_session: UserSession, key: str, value: str, notify_running_applications: bool = False) -> None:
@@ -58,6 +73,15 @@ def find_installed_path(user_session: UserSession, relative_path: str) -> Path |
     return next((data_directory / relative_path for data_directory in user_session.data_directories if (data_directory / relative_path).exists()), None)
 
 
+def find_global_theme_preview(user_session: UserSession, look_and_feel_package_name: str) -> Path | None:
+    """The installed theme's screenshot (the one System Settings shows), full size if it has one."""
+    for preview_file_name in ("fullscreenpreview.jpg", "preview.png"):
+        preview_file = find_installed_path(user_session, f"plasma/look-and-feel/{look_and_feel_package_name}/contents/previews/{preview_file_name}")
+        if preview_file is not None:
+            return preview_file
+    return None
+
+
 def ensure_global_themes_are_installed(user_session: UserSession, look_and_feel_package_names: tuple[str, ...]) -> None:
     for package_name in look_and_feel_package_names:
         if find_installed_path(user_session, f"plasma/look-and-feel/{package_name}/metadata.json") is None:
@@ -76,8 +100,8 @@ def find_shortcut_scheme_file(user_session: UserSession, shortcut_scheme_file_na
     raise SelectorError(f"shortcut scheme {shortcut_scheme_file_name} not found in kcmkeys/ nor in {REPOSITORY_SHORTCUTS_DIRECTORY}: {INSTALL_HINT}")
 
 
-def apply_theme_choice(theme_choice: ThemeChoice, user_session: UserSession) -> bool:
-    """Returns False when some shortcuts could not be set; the theme itself is applied either way."""
+def apply_theme_choice(theme_choice: ThemeChoice, user_session: UserSession) -> ShortcutApplyReport:
+    """Raises SelectorError when the theme cannot be applied. The report lists the shortcuts that could not be set."""
     ensure_global_themes_are_installed(user_session, (theme_choice.light_look_and_feel_package_name, theme_choice.dark_look_and_feel_package_name))
     shortcut_scheme_file = find_shortcut_scheme_file(user_session, theme_choice.shortcut_scheme_file_name)
 
@@ -88,4 +112,4 @@ def apply_theme_choice(theme_choice: ThemeChoice, user_session: UserSession) -> 
     configure_light_dark_switching(user_session, theme_choice)
     report = KGlobalAccelClient(user_session).apply_shortcut_assignments(shortcut_assignments)
     print_shortcut_apply_report(shortcut_scheme_file, report)
-    return not report.failed_assignments
+    return report
