@@ -88,7 +88,10 @@ These apps must be installed on the target system (system-wide Flatpaks for the
   full-screen Application Dashboard (`org.kde.plasma.kickerdash`) in the
   macOS / Gnome layout
 - Launcher icon: `/usr/share/pixmaps/taskbar-menu-icon.png` (`assets/pixmaps/`)
-- Shortcut: `Alt+F1`
+- Shortcut: none on the widget itself. `Meta` / `Meta+A` and `Alt+F1` come from
+  Plasma's *Activate Application Launcher* action, set by the shortcut schemes.
+  A widget shortcut would compete with it: every layout reset creates a new widget
+  entry in kglobalaccel, and the old ones keep their key.
 - Apps shown by name (`showAppsByName=true`)
 
 ## 4. Wallpaper

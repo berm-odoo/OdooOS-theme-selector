@@ -31,9 +31,6 @@ var layout = {
                             "favoritesPortedToKAstats": "true",
                             "icon": "/usr/share/pixmaps/taskbar-menu-icon.png",
                             "showAppsByName": "true"
-                        },
-                        "/Shortcuts": {
-                            "global": "Alt+F1"
                         }
                     },
                     "plugin": "org.kde.plasma.kickoff"

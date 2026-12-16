@@ -23,11 +23,19 @@ class KGlobalAccelError(SelectorError):
     pass
 
 
+@dataclass(frozen=True)
+class FreedShortcutKey:
+    component_name: str
+    action_name: str
+    key_sequence: str
+
+
 @dataclass
 class ShortcutApplyReport:
     applied_assignments: list[ShortcutAssignment] = field(default_factory=list)
     unregistered_assignments: list[ShortcutAssignment] = field(default_factory=list)
     failed_assignments: list[ShortcutAssignment] = field(default_factory=list)
+    freed_keys: list[FreedShortcutKey] = field(default_factory=list)
 
 
 class KGlobalAccelClient:
@@ -69,6 +77,26 @@ class KGlobalAccelClient:
             [*self.build_action_id_arguments(shortcut_assignment), *key_sequence_arguments],
         )
 
+    def find_actions_holding_key(self, qt_key_code: int) -> list[tuple[str, str, list[int]]]:
+        """(component, action, all its keys) of every action that has this key."""
+        [shortcut_descriptions] = self.call_method(KGLOBALACCEL_OBJECT_PATH, KGLOBALACCEL_INTERFACE, "getGlobalShortcutsByKey", "i", [qt_key_code])
+        # Each description is (action, action friendly name, component, component friendly name, context, context friendly name, keys, default keys).
+        return [(description[2], description[0], description[6]) for description in shortcut_descriptions]
+
+    def free_keys_held_outside_the_scheme(self, shortcut_assignments: list[ShortcutAssignment]) -> list[FreedShortcutKey]:
+        """The scheme's keys win, as when a key is reassigned in System Settings: take them from any other action."""
+        scheme_action_ids = {(shortcut_assignment.component_name, shortcut_assignment.action_name) for shortcut_assignment in shortcut_assignments}
+        freed_keys = []
+        for shortcut_assignment in shortcut_assignments:
+            for key_sequence, qt_key_code in zip(shortcut_assignment.key_sequences, shortcut_assignment.qt_key_codes):
+                for component_name, action_name, holder_key_codes in self.find_actions_holding_key(qt_key_code):
+                    if (component_name, action_name) in scheme_action_ids:
+                        continue
+                    key_holder = ShortcutAssignment(component_name, action_name, ())
+                    self.set_shortcut_key_codes(key_holder, [holder_key_code for holder_key_code in holder_key_codes if holder_key_code != qt_key_code])
+                    freed_keys.append(FreedShortcutKey(component_name, action_name, key_sequence))
+        return freed_keys
+
     def read_shortcut_key_codes(self, shortcut_assignment: ShortcutAssignment) -> list[int]:
         [key_sequences] = self.call_method(KGLOBALACCEL_OBJECT_PATH, KGLOBALACCEL_INTERFACE, "shortcutKeys", "as", self.build_action_id_arguments(shortcut_assignment))
         return [chords[0] for [chords] in key_sequences]
@@ -89,6 +117,7 @@ class KGlobalAccelClient:
         # lets keys move between actions of the scheme (Meta+Q from "close window" to "activities") in any order.
         for shortcut_assignment in report.applied_assignments:
             self.set_shortcut_key_codes(shortcut_assignment, [])
+        report.freed_keys = self.free_keys_held_outside_the_scheme(report.applied_assignments)
         for shortcut_assignment in report.applied_assignments:
             self.set_shortcut_key_codes(shortcut_assignment, shortcut_assignment.qt_key_codes)
 

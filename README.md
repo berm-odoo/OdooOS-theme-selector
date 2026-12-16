@@ -60,9 +60,13 @@ its panel layout and the matching keyboard shortcuts:
 
 ```sh
 ./odooos-theme-selector list                          # windows-light, windows-dark, gnome-light, gnome-dark
-sudo ./odooos-theme-selector apply gnome-dark         # for the user who ran sudo
+./odooos-theme-selector apply gnome-dark              # for yourself (asks for your sudo password)
 sudo ./odooos-theme-selector apply windows-light --user alice   # for another logged-in user
 ```
+
+The script always runs as root: started as a normal user it runs itself again
+through sudo. From a root shell (`su -`, root SSH), `apply` targets the user
+logged in to the desktop.
 
 The shortcut schemes can also be loaded by hand in *System Settings → Keyboard →
 Shortcuts → Load Scheme…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)* (see

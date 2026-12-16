@@ -18,6 +18,8 @@ def apply_global_theme_with_layout(user_session: UserSession, look_and_feel_pack
 
 def print_shortcut_apply_report(shortcut_scheme_file: Path, report: ShortcutApplyReport) -> None:
     print(f"Applied {len(report.applied_assignments)} shortcuts from {shortcut_scheme_file.name}")
+    for freed_key in report.freed_keys:
+        print(f"freed {freed_key.key_sequence} from {freed_key.component_name} / {freed_key.action_name}")
     for shortcut_assignment in report.unregistered_assignments:
         print(f"skipped {shortcut_assignment.component_name} / {shortcut_assignment.action_name}: not registered (app not installed or never started)", file=sys.stderr)
     for shortcut_assignment in report.failed_assignments:

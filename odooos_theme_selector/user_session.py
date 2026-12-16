@@ -1,4 +1,5 @@
 """Run commands as a logged-in user, inside their Plasma session (their D-Bus session bus)."""
+import json
 import pwd
 import subprocess
 from dataclasses import dataclass
@@ -7,6 +8,31 @@ from pathlib import Path
 from .errors import SelectorError
 
 SYSTEM_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+GRAPHICAL_SESSION_TYPES = {"wayland", "x11"}
+
+
+def read_login_session_properties(session_id: str) -> dict[str, str]:
+    show_session = subprocess.run(["loginctl", "show-session", session_id, "--property=Name", "--property=Type", "--property=State"], capture_output=True, text=True)
+    return dict(line.split("=", 1) for line in show_session.stdout.splitlines() if "=" in line)
+
+
+def find_users_logged_in_to_a_desktop() -> list[str]:
+    """Users with a running graphical (Wayland or X11) session, root excluded: SSH and console logins do not count."""
+    try:
+        list_sessions = subprocess.run(["loginctl", "list-sessions", "--json=short"], capture_output=True, text=True)
+    except FileNotFoundError:
+        return []
+    if list_sessions.returncode != 0 or not list_sessions.stdout.strip():
+        return []
+    desktop_user_names = []
+    for login_session in json.loads(list_sessions.stdout):
+        if login_session.get("uid") == 0 or login_session.get("class") != "user":
+            continue
+        session_properties = read_login_session_properties(str(login_session["session"]))
+        is_running_desktop = session_properties.get("Type") in GRAPHICAL_SESSION_TYPES and session_properties.get("State") in ("active", "online")
+        if is_running_desktop and session_properties.get("Name") not in desktop_user_names:
+            desktop_user_names.append(session_properties["Name"])
+    return desktop_user_names
 
 
 @dataclass(frozen=True)
@@ -27,7 +53,7 @@ class UserSession:
         except KeyError:
             raise SelectorError(f"no such user: {user_name}") from None
         if user_entry.pw_uid == 0:
-            raise SelectorError("themes are applied for a normal user, not root: run sudo from that user's session, or pass --user NAME")
+            raise SelectorError("themes are applied for a normal user, not root: pass --user NAME")
         user_session = cls(user_name, user_entry.pw_uid, Path(user_entry.pw_dir), Path(f"/run/user/{user_entry.pw_uid}"))
         if not user_session.session_bus_socket.is_socket():
             raise SelectorError(f"{user_name} is not logged in (no session bus at {user_session.session_bus_socket}): log in to Plasma first")

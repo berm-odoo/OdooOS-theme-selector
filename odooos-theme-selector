@@ -3,11 +3,13 @@
 
     sudo ./odooos-theme-selector                         install system-wide, into /usr/share (all users)
     sudo ./odooos-theme-selector --prefix DIR            install into DIR/share, theme paths unchanged (staging / packaging / tests)
-    sudo ./odooos-theme-selector apply gnome-dark        apply a theme, its layout and its shortcuts for the user who ran sudo
+    ./odooos-theme-selector apply gnome-dark             apply a theme, its layout and its shortcuts for yourself
     sudo ./odooos-theme-selector apply windows-light --user alice
     ./odooos-theme-selector list                         list the theme choices
 
-Must run as root: installing adds packages with apt (papirus-icon-theme), applying runs in another user's session.
+Runs as root: installing adds packages with apt (papirus-icon-theme), applying runs in a user's session.
+Started as a normal user, it runs itself again through sudo. Started from a root shell, apply targets
+the user logged in to the desktop.
 """
 import sys
 from pathlib import Path

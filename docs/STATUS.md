@@ -56,9 +56,14 @@ it installs packages with apt; the `--user` mode of `install.sh` is gone.
 - `sudo ./odooos-theme-selector --prefix DIR`: staging / packaging (also installs the packages).
 - Installs the themes, assets and shortcut schemes; applies nothing. Removes the
   `odoo-os-shortcuts` tool and its sets left by older versions.
-- `sudo ./odooos-theme-selector apply <choice>`: applies a global theme with its
+- `./odooos-theme-selector apply <choice>`: applies a global theme with its
   layout (`plasma-apply-lookandfeel --resetLayout`) and the matching shortcut
-  scheme, in the Plasma session of the user who ran sudo (or `--user NAME`).
+  scheme, in the Plasma session of the user who ran it (or `--user NAME`).
+- Always runs as root: started as a normal user, it runs itself again through
+  sudo. From a root shell, `apply` targets the user logged in to the desktop
+  (and asks for `--user` if there are several).
+- The launcher widgets no longer set their own `Alt+F1`: each layout reset left a
+  dead widget entry holding the key, so the scheme could not set it.
 
 ### Tested on the test machine
 

@@ -83,13 +83,16 @@ shortcut set. Until then, `odooos-theme-selector apply` or System Settings.
 
 ### Loading a scheme
 
-- **With the theme**: `sudo odooos-theme-selector apply gnome-dark` (or another
+- **With the theme**: `odooos-theme-selector apply gnome-dark` (or another
   choice) applies the global theme, then loads the matching scheme into the
-  session of the user who ran sudo (`--user NAME` for another logged-in user).
+  user's session: the user who ran it (through sudo), the user logged in to the
+  desktop when run from a root shell, or `--user NAME`.
   Plasma has no command-line way to load a scheme, so the selector reads the
   `.kksrc` file and sends each shortcut to kglobalaccel over D-Bus (with
-  `busctl`). It reports actions it skipped (app not installed or never started)
-  or could not set; the latter makes it exit with status 1.
+  `busctl`). The scheme's keys win: a key held by an action outside the scheme
+  is taken from it and reported ("freed Alt+F1 from …"), as System Settings does
+  when a key is reassigned. It also reports actions it skipped (app not installed
+  or never started) or could not set; the latter makes it exit with status 1.
 - **By hand**: *System Settings → Keyboard → Shortcuts → Load Scheme…*, pick
   *Odoo (Windows)* or *Odoo (macOS / Gnome)*, then *Apply*.
 

@@ -51,8 +51,6 @@ launcher.writeConfig("icon", "/usr/share/pixmaps/taskbar-menu-icon.png");
 launcher.writeConfig("showAppsByName", "true");
 launcher.writeConfig("favoritesPortedToKAstats", "true");
 launcher.writeConfig("systemFavorites", "suspend,hibernate,reboot,shutdown");
-launcher.currentConfigGroup = ["Shortcuts"];
-launcher.writeConfig("global", "Alt+F1");
 
 var spacer = top.addWidget("org.kde.plasma.panelspacer");
 spacer.currentConfigGroup = ["General"];
