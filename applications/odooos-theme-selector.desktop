@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Odoo-OS Desktop
+GenericName=Desktop Layout and Appearance
+Comment=Choose the Windows or macOS / Gnome layout, light or dark
+Exec=odooos-theme-selector-gui
+TryExec=odooos-theme-selector-gui
+Icon=preferences-desktop-theme-global
+Terminal=false
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=theme;layout;dark;light;panel;dock;taskbar;shortcuts;odoo;
+StartupNotify=true

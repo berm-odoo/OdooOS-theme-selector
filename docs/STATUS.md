@@ -51,8 +51,11 @@ Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
 Ported from `install.sh` to Python (standard library only). Installing runs only as
 root, since it installs packages with apt; the `--user` mode of `install.sh` is gone.
 
-- `sudo ./odooos-theme-selector`: system-wide into `/usr/share`; also
-  apt-installs the packages the themes need (`papirus-icon-theme`).
+- `sudo ./odooos-theme-selector`: system-wide into `/usr/share`, and itself
+  into `/usr/lib/odooos-theme-selector/` with `odooos-theme-selector` and
+  `odooos-theme-selector-gui` in `/usr/bin` and a menu entry; also apt-installs
+  the packages the themes and the window need (`papirus-icon-theme`, PyQt6,
+  Kirigami). Runs only from the repository: the installed copy refuses.
 - `sudo ./odooos-theme-selector --prefix DIR`: staging / packaging (also installs the packages).
 - Installs the themes, assets and shortcut schemes; applies nothing. Removes the
   `odoo-os-shortcuts` tool and its sets left by older versions.
@@ -141,9 +144,15 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
    - Tested on the test machine, driven over AT-SPI: Windows Light, macOS / Gnome
      Automatic and Dark applied from the window; a missing theme shows the error.
      The accessibility "Press" and "Toggle" actions both select a choice.
-   - Next: a `.desktop` file (app icon and name in the menu and task manager),
-     installing the app with the selector, then the first-login autostart that
-     opens it once per user.
+   - Done: installed by `sudo ./odooos-theme-selector` with the selector itself:
+     the program in `/usr/lib/odooos-theme-selector/`, both commands linked into
+     `/usr/bin`, an *Odoo-OS Desktop* menu entry
+     (`applications/odooos-theme-selector.desktop`, the window's Wayland app id
+     matches it), and its Qt packages through apt. Tested on the test machine:
+     staging and system-wide installs, the installed command and window as a
+     normal user, the menu entry indexed by Plasma, and MANUAL-INSTALL's steps
+     giving the same files.
+   - Next: the first-login autostart that opens the window once per user.
 4. **Debian package.** Ship everything as a `.deb`: themes, assets, shortcut sets,
    the selector and the Qt app, with `papirus-icon-theme` as a dependency instead
    of the script installing it.

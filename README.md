@@ -14,6 +14,7 @@ Custom desktop themes and look-and-feel for **Odoo-OS**, an operating system bui
 ## Repository layout
 
 ```
+applications/                # Menu entry of the window (odooos-theme-selector.desktop)
 assets/                      # Files referenced by the themes (wallpapers, icons)
 ├── backgrounds/odoo/        # Desktop wallpaper, light + dark (day/night cycle)
 ├── wallpapers/Odoo/         # Wallpaper package "Odoo"
@@ -50,30 +51,38 @@ install scripts…) will be added as the work progresses.
 
 ## Getting started
 
-Install on the Ubuntu machine, as root (the script installs packages with apt):
+Install from this repository on the Ubuntu machine, as root (the script installs
+packages with apt):
 
 ```sh
-sudo ./odooos-theme-selector                     # system-wide, for all users (/usr/share)
+sudo ./odooos-theme-selector                     # system-wide, for all users (/usr)
 sudo ./odooos-theme-selector --prefix ~/staging  # into another directory, for packaging/tests
 ```
+
+This installs the themes, their assets and the shortcut schemes into `/usr/share`,
+and the selector itself: `odooos-theme-selector` and `odooos-theme-selector-gui`
+in `/usr/bin` (the program in `/usr/lib/odooos-theme-selector/`), with an
+*Odoo-OS Desktop* entry in the application menu. Run it again from the repository
+to update; the installed copy cannot install.
 
 Then apply a theme from your own Plasma session, as yourself: no root or sudo
 rights needed. This sets the global theme with its panel layout and the matching
 keyboard shortcuts:
 
 ```sh
-./odooos-theme-selector list                          # windows-/gnome- with -light, -dark or -autosync
-./odooos-theme-selector apply gnome-dark              # for yourself
-./odooos-theme-selector apply gnome-autosync          # light by day, dark by night
-sudo ./odooos-theme-selector apply windows-light --user alice   # for another logged-in user
+odooos-theme-selector list                          # windows-/gnome- with -light, -dark or -autosync
+odooos-theme-selector apply gnome-dark              # for yourself
+odooos-theme-selector apply gnome-autosync          # light by day, dark by night
+sudo odooos-theme-selector apply windows-light --user alice   # for another logged-in user
 ```
 
-Or pick them in a window, with a preview of each layout (needs `python3-pyqt6`,
-`python3-pyqt6.qtquick` and `qml6-module-org-kde-kirigami`, already on Kubuntu):
+Or pick them in a window, with a preview of each layout: *Odoo-OS Desktop* in the
+application menu, or `odooos-theme-selector-gui`. It needs `python3-pyqt6`,
+`python3-pyqt6.qtquick` and `qml6-module-org-kde-kirigami`, already on Kubuntu and
+installed by the script otherwise.
 
-```sh
-./odooos-theme-selector-gui
-```
+Both commands also run straight from the repository (`./odooos-theme-selector`,
+`./odooos-theme-selector-gui`).
 
 The `-autosync` choices turn on Plasma's automatic theme switching with the
 layout's light and dark themes; it follows the day-night schedule set in *System

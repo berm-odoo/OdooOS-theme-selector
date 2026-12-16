@@ -1,4 +1,4 @@
-"""Copy the themes, their assets and the shortcut schemes into a share directory (/usr/share by default)."""
+"""Copy the themes, their assets, the shortcut schemes and the selector itself into a prefix (/usr by default)."""
 import os
 import shutil
 import subprocess
@@ -8,12 +8,25 @@ from .errors import SelectorError
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 
-# Packages the themes depend on but the repository does not ship.
+# Packages the themes and the window depend on but the repository does not ship.
 #   papirus-icon-theme: Papirus-Light / Papirus-Dark icons of the macOS / Gnome themes
-REQUIRED_APT_PACKAGES = ["papirus-icon-theme"]
+#   python3-pyqt6, python3-pyqt6.qtquick, qml6-module-org-kde-kirigami: odooos-theme-selector-gui (already on Kubuntu)
+REQUIRED_APT_PACKAGES = ["papirus-icon-theme", "python3-pyqt6", "python3-pyqt6.qtquick", "qml6-module-org-kde-kirigami"]
+
+# The selector is installed as PREFIX/lib/odooos-theme-selector/, with its commands linked into PREFIX/bin.
+PROGRAM_DIRECTORY_NAME = "odooos-theme-selector"
+COMMAND_NAMES = ("odooos-theme-selector", "odooos-theme-selector-gui")
+DESKTOP_FILE_NAME = "odooos-theme-selector.desktop"
 
 DIRECTORY_MODE = 0o755
 FILE_MODE = 0o644
+EXECUTABLE_MODE = 0o755
+
+
+def ensure_running_from_the_repository() -> None:
+    # The installed copy has no themes to copy, and installing from it would delete it while copying it.
+    if not (REPOSITORY_ROOT / "look-and-feel").is_dir():
+        raise SelectorError(f"{REPOSITORY_ROOT} is not the Odoo-OS repository: run install from a checkout of it")
 
 
 def ensure_running_on_a_debian_based_system() -> None:
@@ -93,6 +106,26 @@ def install_keyboard_shortcut_schemes(share_directory: Path) -> None:
     print(f"Installed shortcut schemes: {installed_scheme_names}")
 
 
+def install_program(prefix_directory: Path) -> None:
+    """The Python package and both commands, linked into PREFIX/bin, and the window's menu entry."""
+    program_directory = prefix_directory / "lib" / PROGRAM_DIRECTORY_NAME
+    if program_directory.exists():
+        shutil.rmtree(program_directory)
+    shutil.copytree(REPOSITORY_ROOT / "odooos_theme_selector", program_directory / "odooos_theme_selector", ignore=shutil.ignore_patterns("__pycache__"))
+    bin_directory = prefix_directory / "bin"
+    bin_directory.mkdir(parents=True, exist_ok=True)
+    for command_name in COMMAND_NAMES:
+        copy_file(REPOSITORY_ROOT / command_name, program_directory / command_name, mode=EXECUTABLE_MODE)
+        command_link = bin_directory / command_name
+        if command_link.exists() or command_link.is_symlink():
+            command_link.unlink()
+        # Relative, so a staging prefix (--prefix) holds the same links a package would.
+        command_link.symlink_to(Path("../lib") / PROGRAM_DIRECTORY_NAME / command_name)
+    make_world_readable(program_directory)
+    copy_file(REPOSITORY_ROOT / "applications" / DESKTOP_FILE_NAME, prefix_directory / "share/applications" / DESKTOP_FILE_NAME)
+    print(f"Installed {' and '.join(COMMAND_NAMES)} into {bin_directory}")
+
+
 def remove_files_installed_by_older_versions(prefix_directory: Path) -> None:
     # Older versions shipped their own shortcut sets and import tool, replaced by the Plasma schemes above.
     obsolete_paths = [prefix_directory / "share/odoo-os/shortcuts", prefix_directory / "bin/odoo-os-shortcuts"]
@@ -108,10 +141,12 @@ def remove_files_installed_by_older_versions(prefix_directory: Path) -> None:
 
 def install_everything(prefix_directory: Path) -> None:
     share_directory = prefix_directory / "share"
+    ensure_running_from_the_repository()
     ensure_running_on_a_debian_based_system()
     install_missing_apt_packages(REQUIRED_APT_PACKAGES)
     install_theme_assets(share_directory)
     install_global_themes(share_directory)
     install_keyboard_shortcut_schemes(share_directory)
+    install_program(prefix_directory)
     remove_files_installed_by_older_versions(prefix_directory)
-    print(f"Installed into {share_directory}")
+    print(f"Installed into {prefix_directory}")

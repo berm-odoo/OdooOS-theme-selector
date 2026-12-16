@@ -29,6 +29,8 @@ def main() -> int:
     application.setOrganizationDomain("odoo.com")
     application.setApplicationDisplayName("Odoo-OS Desktop")
     application.setWindowIcon(QIcon.fromTheme("preferences-desktop-theme-global"))
+    # The Wayland app id: lets the task manager match the window to its menu entry (name and icon).
+    application.setDesktopFileName("odooos-theme-selector")
     try:
         backend = ThemeSelectorBackend(find_own_session())
     except SelectorError as error:

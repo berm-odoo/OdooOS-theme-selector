@@ -17,6 +17,9 @@ Run the commands from the root of this repository, on the Ubuntu machine.
 | Launcher icon               | `assets/pixmaps/taskbar-menu-icon.png` | `/usr/share/pixmaps/taskbar-menu-icon.png`   | `~/.local/share/pixmaps/taskbar-menu-icon.png`      |
 | Papirus icons (macOS / Gnome themes) | Ubuntu package `papirus-icon-theme` | `/usr/share/icons/Papirus*/` (apt)      | `~/.local/share/icons/Papirus*/`                    |
 | Shortcut schemes (2)        | `shortcuts/odoo-*.kksrc`               | `/usr/share/kcmkeys/odoo-*.kksrc`            | none needed (see below), or `~/.local/share/kcmkeys/` |
+| Selector and window         | `odooos-theme-selector`, `odooos-theme-selector-gui`, `odooos_theme_selector/` | `/usr/lib/odooos-theme-selector/`, linked from `/usr/bin/` | none needed: run them from the repository |
+| Window's menu entry         | `applications/odooos-theme-selector.desktop` | `/usr/share/applications/`             | none needed                                         |
+| Window's Qt packages        | Ubuntu packages `python3-pyqt6`, `python3-pyqt6.qtquick`, `qml6-module-org-kde-kirigami` | apt (already on Kubuntu) | must be installed system-wide |
 
 `~/.local/share` is the default user data directory; if `XDG_DATA_HOME` is set,
 use that instead.
@@ -27,13 +30,13 @@ else. A per-user install must rewrite these two paths in the copied themes (step
 of the per-user install). A per-user theme takes precedence over the system-wide
 one with the same name.
 
-Files are world-readable: directories `755`, files `644`.
+Files are world-readable: directories `755`, files `644`, the two commands `755`.
 
 ## System-wide install (root)
 
 ```sh
-# 1. Papirus icons, used by the macOS / Gnome themes
-sudo apt install papirus-icon-theme
+# 1. Papirus icons, used by the macOS / Gnome themes, and the window's Qt packages
+sudo apt install papirus-icon-theme python3-pyqt6 python3-pyqt6.qtquick qml6-module-org-kde-kirigami
 
 # 2. Wallpapers and launcher icon (the themes point at these exact paths)
 sudo install -d -m 755 /usr/share/backgrounds /usr/share/wallpapers /usr/share/pixmaps
@@ -53,12 +56,23 @@ done
 sudo install -d -m 755 /usr/share/kcmkeys
 sudo install -m 644 shortcuts/odoo-*.kksrc /usr/share/kcmkeys/
 
-# 5. Permissions: directories 755, files 644
+# 5. The selector and its window, with the window's menu entry
+sudo rm -rf /usr/lib/odooos-theme-selector
+sudo install -d -m 755 /usr/lib/odooos-theme-selector /usr/share/applications
+sudo cp -R odooos_theme_selector /usr/lib/odooos-theme-selector/
+sudo find /usr/lib/odooos-theme-selector -name __pycache__ -prune -exec rm -rf {} +
+sudo install -m 755 odooos-theme-selector odooos-theme-selector-gui /usr/lib/odooos-theme-selector/
+sudo ln -sf ../lib/odooos-theme-selector/odooos-theme-selector /usr/bin/odooos-theme-selector
+sudo ln -sf ../lib/odooos-theme-selector/odooos-theme-selector-gui /usr/bin/odooos-theme-selector-gui
+sudo install -m 644 applications/odooos-theme-selector.desktop /usr/share/applications/
+
+# 6. Permissions: directories 755, files 644 (the two commands keep 755)
 sudo chmod -R u=rwX,go=rX /usr/share/backgrounds/odoo /usr/share/wallpapers/Odoo \
-    /usr/share/plasma/look-and-feel/odoo-*
+    /usr/share/plasma/look-and-feel/odoo-* /usr/lib/odooos-theme-selector
 ```
 
-Check: `plasma-apply-lookandfeel --list` shows the four `odoo-*` themes.
+Check: `plasma-apply-lookandfeel --list` shows the four `odoo-*` themes, and
+*Odoo-OS Desktop* is in the application menu.
 
 ## Per-user install (no root)
 
@@ -107,7 +121,8 @@ directly (next section).
 After either install, as yourself, in your Plasma session:
 
 ```sh
-./odooos-theme-selector apply gnome-dark
+./odooos-theme-selector apply gnome-dark   # or odooos-theme-selector, after a system-wide install
+./odooos-theme-selector-gui                # the same choices in a window
 ```
 
 It needs no root. It finds the themes and shortcut schemes where Plasma does: your
@@ -167,7 +182,9 @@ System-wide:
 ```sh
 sudo rm -rf /usr/share/plasma/look-and-feel/odoo-{windows,gnome}-{light,dark} \
     /usr/share/backgrounds/odoo /usr/share/wallpapers/Odoo \
-    /usr/share/pixmaps/taskbar-menu-icon.png /usr/share/kcmkeys/odoo-*.kksrc
+    /usr/share/pixmaps/taskbar-menu-icon.png /usr/share/kcmkeys/odoo-*.kksrc \
+    /usr/lib/odooos-theme-selector /usr/bin/odooos-theme-selector{,-gui} \
+    /usr/share/applications/odooos-theme-selector.desktop
 sudo apt remove papirus-icon-theme    # only if nothing else uses it
 ```
 
