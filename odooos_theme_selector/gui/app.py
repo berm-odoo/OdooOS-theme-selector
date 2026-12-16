@@ -10,6 +10,7 @@ from PyQt6.QtGui import QIcon
 from PyQt6.QtQml import QQmlApplicationEngine
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
+from .. import __version__
 from ..errors import SelectorError
 from ..user_session import UserSession
 from .backend import ThemeSelectorBackend
@@ -42,6 +43,7 @@ def write_first_login_marker() -> None:
 
 def parse_command_line_arguments() -> tuple[argparse.Namespace, list[str]]:
     parser = argparse.ArgumentParser(prog="odooos-theme-selector-gui", description="Pick and apply an Odoo-OS layout and appearance in a window.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--first-login", action="store_true", help="welcome the user, and once the window is closed, mark the first login as done so the first-login service does not open it again")
     # Qt's own options (-platform, -style...) are left for QApplication.
     return parser.parse_known_args()
@@ -52,6 +54,7 @@ def main() -> int:
     # QApplication, not QGuiApplication: Plasma's Qt Quick style draws controls through the widget style.
     application = QApplication([sys.argv[0], *qt_arguments])
     application.setApplicationName("odooos-theme-selector")
+    application.setApplicationVersion(__version__)
     application.setOrganizationDomain("odoo.com")
     application.setApplicationDisplayName("Odoo-OS Desktop")
     application.setWindowIcon(QIcon.fromTheme("preferences-desktop-theme-global"))

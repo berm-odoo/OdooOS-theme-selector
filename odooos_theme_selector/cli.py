@@ -4,6 +4,7 @@ import pwd
 import sys
 from pathlib import Path
 
+from . import __version__
 from .applier import apply_theme_choice
 from .errors import SelectorError
 from .installer import install_everything
@@ -23,6 +24,7 @@ def parse_prefix_directory(prefix_argument: str) -> Path:
 
 def build_argument_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog=PROGRAM_NAME, description="Install and apply the Odoo-OS global themes and keyboard shortcuts. Installing, or applying for another user, needs root: started as a normal user, it runs itself again through sudo.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subcommands = parser.add_subparsers(dest="subcommand", metavar="{install,apply,list}")
 
     install_parser = subcommands.add_parser("install", help="install themes, assets and shortcut schemes (the default)")
@@ -45,7 +47,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
 def parse_command_line_arguments(command_line_arguments: list[str]) -> argparse.Namespace:
     # Running without a subcommand installs, as the old install.sh did.
     first_argument = command_line_arguments[0] if command_line_arguments else None
-    if first_argument not in (*SUBCOMMAND_NAMES, "-h", "--help"):
+    if first_argument not in (*SUBCOMMAND_NAMES, "-h", "--help", "--version"):
         command_line_arguments = ["install", *command_line_arguments]
     return build_argument_parser().parse_args(command_line_arguments)
 

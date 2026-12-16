@@ -7,3 +7,6 @@ debian/debhelper-build-stamp
 debian/files
 debian/*.substvars
 debian/*.debhelper.log
+
+# make deb output
+dist/

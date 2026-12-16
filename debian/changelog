@@ -1,3 +1,15 @@
+odooos-theme-selector (0.2.0) resolute; urgency=medium
+
+  * Ship the guide to import the keyboard shortcuts by hand,
+    /usr/share/doc/odooos-theme-selector/import-keyboard-shortcuts.pdf
+    (uncompressed, so it opens with a double click).
+  * Add debian/copyright: MIT, BE SysAdmins Team. The themes declare MIT too.
+  * The package is maintained by the BE SysAdmins Team.
+  * odooos-theme-selector and odooos-theme-selector-gui gain --version.
+  * Add a Makefile to build the package on Ubuntu (make deb).
+
+ -- BE SysAdmins Team <besysadmin@odoo.com>  Wed, 16 Dec 2026 18:10:23 +0100
+
 odooos-theme-selector (0.1.0) resolute; urgency=medium
 
   * First package: the four global themes, their wallpapers, the two shortcut

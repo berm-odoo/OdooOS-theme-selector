@@ -3,6 +3,10 @@
 %:
 	dh $@
 
+# Nothing to compile. The top-level Makefile drives dpkg-buildpackage (make deb, make clean):
+# dh must not run it as an upstream build system, or make clean and dh_auto_clean call each other forever.
+override_dh_auto_clean override_dh_auto_configure override_dh_auto_build override_dh_auto_test override_dh_auto_install:
+
 # Keep bytecode a test run may have left in the checkout out of the package.
 override_dh_install:
 	dh_install --exclude=__pycache__

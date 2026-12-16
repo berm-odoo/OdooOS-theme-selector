@@ -14,7 +14,8 @@ Custom desktop themes and look-and-feel for **Odoo-OS**, an operating system bui
 ## Repository layout
 
 ```
-debian/                      # Debian packaging (dpkg-buildpackage)
+debian/                      # Debian packaging (built with make deb)
+Makefile                     # make build-deps / deb / lint / pdf / clean
 applications/                # Menu entry of the window (odooos-theme-selector.desktop)
 assets/                      # Files referenced by the themes (wallpapers, icons)
 ├── backgrounds/odoo/        # Desktop wallpaper, light + dark (day/night cycle)
@@ -59,10 +60,16 @@ as the script below, with `papirus-icon-theme` and the window's Qt packages as d
 On Ubuntu, from the repository:
 
 ```sh
-sudo apt install debhelper dpkg-dev
-dpkg-buildpackage -us -uc -b                     # writes ../odooos-theme-selector_*_all.deb
-sudo apt install ../odooos-theme-selector_*_all.deb
+make build-deps                                  # once: debhelper, dpkg-dev, lintian (through sudo)
+make deb                                         # writes dist/odooos-theme-selector_<version>_all.deb
+make lint                                        # optional: check it with lintian
+sudo apt install ./dist/odooos-theme-selector_*_all.deb
 ```
+
+`make` alone lists the targets. To release a new version, add an entry to
+`debian/changelog` (`dch -v X.Y.Z`) and set the same `__version__` in
+`odooos_theme_selector/__init__.py`: `make deb` refuses to build when they differ.
+Both commands print it with `--version`.
 
 The first-login service is installed but not enabled, as with the script. The PDF
 guide to import the shortcuts by hand is installed as

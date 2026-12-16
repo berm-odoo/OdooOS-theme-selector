@@ -189,6 +189,11 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
    - Done: the PDF guide to import the shortcuts by hand ships as
      `/usr/share/doc/odooos-theme-selector/import-keyboard-shortcuts.pdf`,
      uncompressed so it opens with a double click.
+   - Done: version 0.2.0, the same in `debian/changelog` and the app
+     (`--version`). A top-level `Makefile` builds it on Ubuntu (`make build-deps`,
+     `make deb` into `dist/`, `make lint`, `make clean`), tested on the test
+     machine from a fresh install. `make deb` refuses to build when the two
+     versions differ.
    - lintian: `no-manual-page` for both commands (warnings), and
      `possible-documentation-but-no-doc-base-registration` for the PDF (info). The missing
      copyright file is fixed: `debian/copyright`, MIT, BE SysAdmins Team.
