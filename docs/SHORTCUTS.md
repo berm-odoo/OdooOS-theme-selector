@@ -104,5 +104,8 @@ installed) and exits with status 1.
   `Meta+Shift+S` are already defaults; the base set pins them anyway.
 - `Meta+R` is Spectacle's region recording by default: the Windows set leaves it
   `Meta+Shift+R` only, the Gnome set restores both.
+- `Meta` alone is a normal shortcut key in Plasma 6 (`Meta` in the shortcut list,
+  as in Plasma's own `Meta, Alt+F1` for the launcher). The Plasma 5 setting
+  `kwinrc [ModifierOnlyShortcuts]` is ignored; the sets delete it if present.
 - Spectacle also takes `Print` by default: the base set removes it, so `Print`
   goes to Flameshot.
