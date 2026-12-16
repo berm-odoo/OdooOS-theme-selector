@@ -19,6 +19,8 @@ Run the commands from the root of this repository, on the Ubuntu machine.
 | Shortcut schemes (2)        | `shortcuts/odoo-*.kksrc`               | `/usr/share/kcmkeys/odoo-*.kksrc`            | none needed (see below), or `~/.local/share/kcmkeys/` |
 | Selector and window         | `odooos-theme-selector`, `odooos-theme-selector-gui`, `odooos_theme_selector/` | `/usr/lib/odooos-theme-selector/`, linked from `/usr/bin/` | none needed: run them from the repository |
 | Window's menu entry         | `applications/odooos-theme-selector.desktop` | `/usr/share/applications/`             | none needed                                         |
+| First-login service (not enabled) | `systemd/odooos-theme-selector-first-login.service` | `/usr/lib/systemd/user/`  | not covered: start the window yourself              |
+| Its preset (keeps it off)   | `systemd/90-odooos-theme-selector.preset` | `/usr/lib/systemd/user-preset/`            | none needed                                         |
 | Window's Qt packages        | Ubuntu packages `python3-pyqt6`, `python3-pyqt6.qtquick`, `qml6-module-org-kde-kirigami` | apt (already on Kubuntu) | must be installed system-wide |
 
 `~/.local/share` is the default user data directory; if `XDG_DATA_HOME` is set,
@@ -65,6 +67,10 @@ sudo install -m 755 odooos-theme-selector odooos-theme-selector-gui /usr/lib/odo
 sudo ln -sf ../lib/odooos-theme-selector/odooos-theme-selector /usr/bin/odooos-theme-selector
 sudo ln -sf ../lib/odooos-theme-selector/odooos-theme-selector-gui /usr/bin/odooos-theme-selector-gui
 sudo install -m 644 applications/odooos-theme-selector.desktop /usr/share/applications/
+sudo install -D -m 644 systemd/odooos-theme-selector-first-login.service \
+    /usr/lib/systemd/user/odooos-theme-selector-first-login.service
+sudo install -D -m 644 systemd/90-odooos-theme-selector.preset \
+    /usr/lib/systemd/user-preset/90-odooos-theme-selector.preset
 
 # 6. Permissions: directories 755, files 644 (the two commands keep 755)
 sudo chmod -R u=rwX,go=rX /usr/share/backgrounds/odoo /usr/share/wallpapers/Odoo \
@@ -73,6 +79,10 @@ sudo chmod -R u=rwX,go=rX /usr/share/backgrounds/odoo /usr/share/wallpapers/Odoo
 
 Check: `plasma-apply-lookandfeel --list` shows the four `odoo-*` themes, and
 *Odoo-OS Desktop* is in the application menu.
+
+The first-login service is installed but not enabled. To open the window at each
+user's first login: `sudo systemctl --global enable
+odooos-theme-selector-first-login.service` (see the README).
 
 ## Per-user install (no root)
 
@@ -185,6 +195,9 @@ sudo rm -rf /usr/share/plasma/look-and-feel/odoo-{windows,gnome}-{light,dark} \
     /usr/share/pixmaps/taskbar-menu-icon.png /usr/share/kcmkeys/odoo-*.kksrc \
     /usr/lib/odooos-theme-selector /usr/bin/odooos-theme-selector{,-gui} \
     /usr/share/applications/odooos-theme-selector.desktop
+sudo systemctl --global disable odooos-theme-selector-first-login.service
+sudo rm -f /usr/lib/systemd/user/odooos-theme-selector-first-login.service \
+    /usr/lib/systemd/user-preset/90-odooos-theme-selector.preset
 sudo apt remove papirus-icon-theme    # only if nothing else uses it
 ```
 

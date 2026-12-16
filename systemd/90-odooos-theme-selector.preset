@@ -1,0 +1,4 @@
+# Keep the first-login window off by default, also when presets are applied
+# (systemctl --global preset, package installs). Turn it on with:
+#     sudo systemctl --global enable odooos-theme-selector-first-login.service
+disable odooos-theme-selector-first-login.service

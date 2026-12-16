@@ -29,13 +29,15 @@ Kirigami.ApplicationWindow {
             Kirigami.Heading {
                 Layout.fillWidth: true
                 level: 1
-                text: qsTr("Choose your desktop")
+                text: backend.firstLogin ? qsTr("Welcome to Odoo-OS") : qsTr("Choose your desktop")
                 wrapMode: Text.WordWrap
             }
 
             QQC2.Label {
                 Layout.fillWidth: true
-                text: qsTr("Pick a layout and an appearance. You can change them again at any time.")
+                text: backend.firstLogin
+                    ? qsTr("Pick how your desktop looks and works. You can change it again at any time from Odoo-OS Desktop in the application menu.")
+                    : qsTr("Pick a layout and an appearance. You can change them again at any time.")
                 wrapMode: Text.WordWrap
             }
 

@@ -50,9 +50,10 @@ class ThemeSelectorBackend(QObject):
     # Emitted from the worker thread: Qt queues it to the window's thread.
     applyOutcomeReady = pyqtSignal(bool, str, str)
 
-    def __init__(self, user_session: UserSession) -> None:
+    def __init__(self, user_session: UserSession, is_first_login: bool = False) -> None:
         super().__init__()
         self.user_session = user_session
+        self.is_first_login = is_first_login
         self.is_busy = False
         self.applyOutcomeReady.connect(self.finish_apply)
         current_theme_choice = find_current_theme_choice(user_session)
@@ -82,6 +83,10 @@ class ThemeSelectorBackend(QObject):
     @pyqtProperty(str, constant=True)
     def initialAppearance(self) -> str:
         return self.initial_appearance_name
+
+    @pyqtProperty(bool, constant=True)
+    def firstLogin(self) -> bool:
+        return self.is_first_login
 
     @pyqtProperty(bool, notify=busyChanged)
     def busy(self) -> bool:

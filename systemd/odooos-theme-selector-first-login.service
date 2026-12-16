@@ -1,0 +1,26 @@
+# Opens the Odoo-OS Desktop window once per user, at their first Plasma login.
+#
+# Installed by odooos-theme-selector but not enabled. To turn it on for every user:
+#     sudo systemctl --global enable odooos-theme-selector-first-login.service
+# For yourself only: systemctl --user enable odooos-theme-selector-first-login.service
+#
+# The window writes the marker below when the user closes it, so it does not open again.
+# If the session ends with the window still open, it opens again at the next login.
+
+[Unit]
+Description=Odoo-OS Desktop: choose the layout and appearance at first login
+# Only in Plasma: graphical-session.target is shared with other desktops.
+ConditionEnvironment=XDG_CURRENT_DESKTOP=KDE
+# %S is the user's state directory ($XDG_STATE_HOME, default ~/.local/state).
+ConditionPathExists=!%S/odooos-theme-selector/first-login-done
+PartOf=graphical-session.target
+# Applying resets the panels through plasmashell: let it start first.
+After=graphical-session.target plasma-plasmashell.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/odooos-theme-selector-gui --first-login
+Slice=app.slice
+
+[Install]
+WantedBy=graphical-session.target

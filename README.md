@@ -25,6 +25,7 @@ docs/
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Plasma shortcut schemes (Windows / macOS-Gnome)
+systemd/                     # First-login service of the window (installed, not enabled)
 odooos-theme-selector        # Installs (root) and applies (any user) the themes + shortcuts
 odooos-theme-selector-gui    # The same choices in a window (Qt / Kirigami)
 odooos_theme_selector/       # Their Python code (gui/: the window)
@@ -83,6 +84,19 @@ installed by the script otherwise.
 
 Both commands also run straight from the repository (`./odooos-theme-selector`,
 `./odooos-theme-selector-gui`).
+
+To open the window once for each user at their first Plasma login, turn on the
+first-login service. It is installed but not enabled:
+
+```sh
+sudo systemctl --global enable odooos-theme-selector-first-login.service    # every user
+sudo systemctl --global disable odooos-theme-selector-first-login.service   # off again
+```
+
+The window then welcomes the user. Once they close it, it writes
+`~/.local/state/odooos-theme-selector/first-login-done` and does not open again
+(delete that file to see it once more). If they log out with the window still
+open, it opens again at the next login.
 
 The `-autosync` choices turn on Plasma's automatic theme switching with the
 layout's light and dark themes; it follows the day-night schedule set in *System

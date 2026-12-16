@@ -152,7 +152,20 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
      staging and system-wide installs, the installed command and window as a
      normal user, the menu entry indexed by Plasma, and MANUAL-INSTALL's steps
      giving the same files.
-   - Next: the first-login autostart that opens the window once per user.
+   - Done: first-login service, `systemd/odooos-theme-selector-first-login.service`,
+     installed into `/usr/lib/systemd/user/` but not enabled (a preset keeps it
+     off when presets are applied). `sudo systemctl --global enable …` turns it
+     on for every user: at each Plasma login it runs
+     `odooos-theme-selector-gui --first-login` unless
+     `~/.local/state/odooos-theme-selector/first-login-done` exists. The window
+     then welcomes the user and writes that marker when they close it; logging
+     out with it open leaves no marker, so it opens again next time.
+   - Tested on the test machine: installed and disabled, a real login does not
+     open it, the preset keeps it disabled. Enabled globally, in a headless Plasma
+     session of a new user: it is pulled in by `graphical-session.target`, opens
+     the welcome window, closing writes the marker, the next start is skipped,
+     stopping it (logout) writes none, and it is skipped outside Plasma.
+     Not tested yet: a real graphical login of a new user with it enabled.
 4. **Debian package.** Ship everything as a `.deb`: themes, assets, shortcut sets,
    the selector and the Qt app, with `papirus-icon-theme` as a dependency instead
    of the script installing it.

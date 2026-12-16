@@ -17,6 +17,10 @@ REQUIRED_APT_PACKAGES = ["papirus-icon-theme", "python3-pyqt6", "python3-pyqt6.q
 PROGRAM_DIRECTORY_NAME = "odooos-theme-selector"
 COMMAND_NAMES = ("odooos-theme-selector", "odooos-theme-selector-gui")
 DESKTOP_FILE_NAME = "odooos-theme-selector.desktop"
+# Installed, never enabled here: an administrator turns it on with systemctl --global enable.
+FIRST_LOGIN_SERVICE_FILE_NAME = "odooos-theme-selector-first-login.service"
+# Ubuntu's default user preset is "enable": this one keeps the service off when presets are applied.
+FIRST_LOGIN_PRESET_FILE_NAME = "90-odooos-theme-selector.preset"
 
 DIRECTORY_MODE = 0o755
 FILE_MODE = 0o644
@@ -107,7 +111,7 @@ def install_keyboard_shortcut_schemes(share_directory: Path) -> None:
 
 
 def install_program(prefix_directory: Path) -> None:
-    """The Python package and both commands, linked into PREFIX/bin, and the window's menu entry."""
+    """The Python package and both commands, linked into PREFIX/bin, the window's menu entry and its first-login service."""
     program_directory = prefix_directory / "lib" / PROGRAM_DIRECTORY_NAME
     if program_directory.exists():
         shutil.rmtree(program_directory)
@@ -124,6 +128,9 @@ def install_program(prefix_directory: Path) -> None:
     make_world_readable(program_directory)
     copy_file(REPOSITORY_ROOT / "applications" / DESKTOP_FILE_NAME, prefix_directory / "share/applications" / DESKTOP_FILE_NAME)
     print(f"Installed {' and '.join(COMMAND_NAMES)} into {bin_directory}")
+    copy_file(REPOSITORY_ROOT / "systemd" / FIRST_LOGIN_SERVICE_FILE_NAME, prefix_directory / "lib/systemd/user" / FIRST_LOGIN_SERVICE_FILE_NAME)
+    copy_file(REPOSITORY_ROOT / "systemd" / FIRST_LOGIN_PRESET_FILE_NAME, prefix_directory / "lib/systemd/user-preset" / FIRST_LOGIN_PRESET_FILE_NAME)
+    print(f"Installed the first-login service, not enabled: sudo systemctl --global enable {FIRST_LOGIN_SERVICE_FILE_NAME} opens the window at each user's first login")
 
 
 def remove_files_installed_by_older_versions(prefix_directory: Path) -> None:
