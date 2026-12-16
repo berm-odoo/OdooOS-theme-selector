@@ -4,12 +4,12 @@
         "Authors": [
             {
                 "Email": "besysadmin@odoo.com",
-                "Name": "Belgium System Administrators"
+                "Name": "BE SysAdmins Team"
             }
         ],
         "Description": "Default Odoo-OS dark theme, macOS / Gnome-style layout (top bar + dock)",
         "Id": "odoo-gnome-dark",
-        "License": "",
+        "License": "MIT",
         "Name": "Odoo Dark (macOS / Gnome)",
         "Website": "odoo.com"
     },

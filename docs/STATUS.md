@@ -186,8 +186,7 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
      works and `dpkg -V` is clean. With the service enabled, a real graphical
      login (reboot, SDDM autologin) opens the welcome window. Closing it writes
      the marker, and the next start is skipped.
-   - lintian: `no-copyright-file` (error) and `no-manual-page` for both
-     commands (warnings).
-   - To decide: a licence for `debian/copyright` (none in the repository yet);
-     what becomes of the `install` subcommand once the package exists (its error
-     hints still say `sudo odooos-theme-selector`).
+   - lintian: `no-manual-page` for both commands (warnings). The missing
+     copyright file is fixed: `debian/copyright`, MIT, BE SysAdmins Team.
+   - To decide: what becomes of the `install` subcommand once the package exists
+     (its error hints still say `sudo odooos-theme-selector`).

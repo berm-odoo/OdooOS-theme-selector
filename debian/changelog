@@ -5,4 +5,4 @@ odooos-theme-selector (0.1.0) resolute; urgency=medium
     enabled). papirus-icon-theme and the window's Qt packages become
     dependencies instead of being installed by the script.
 
- -- berm-odoo <berm@odoo.com>  Wed, 16 Dec 2026 16:02:02 +0100
+ -- BE SysAdmins Team <besysadmin@odoo.com>  Wed, 16 Dec 2026 16:02:02 +0100

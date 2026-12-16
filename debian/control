@@ -1,7 +1,7 @@
 Source: odooos-theme-selector
 Section: x11
 Priority: optional
-Maintainer: berm-odoo <berm@odoo.com>
+Maintainer: BE SysAdmins Team <besysadmin@odoo.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no

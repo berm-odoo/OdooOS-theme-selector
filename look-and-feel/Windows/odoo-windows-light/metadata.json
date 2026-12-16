@@ -4,12 +4,12 @@
         "Authors": [
             {
                 "Email": "besysadmin@odoo.com",
-                "Name": "Belgium System Administrators"
+                "Name": "BE SysAdmins Team"
             }
         ],
         "Description": "Default Odoo-OS light theme, Windows-style layout (bottom taskbar)",
         "Id": "odoo-windows-light",
-        "License": "",
+        "License": "MIT",
         "Name": "Odoo Light (Windows)",
         "Website": "odoo.com"
     },
