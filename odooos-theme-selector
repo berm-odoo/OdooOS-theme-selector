@@ -7,9 +7,9 @@
     sudo ./odooos-theme-selector apply windows-light --user alice
     ./odooos-theme-selector list                         list the theme choices
 
-Runs as root: installing adds packages with apt (papirus-icon-theme), applying runs in a user's session.
-Started as a normal user, it runs itself again through sudo. Started from a root shell, apply targets
-the user logged in to the desktop.
+Installing needs root (it writes to /usr/share and adds packages with apt), and so does applying for
+another user: started as a normal user, it then runs itself again through sudo. Applying for yourself
+needs no root and no sudo rights. Started from a root shell, apply targets the user logged in to the desktop.
 """
 import sys
 from pathlib import Path

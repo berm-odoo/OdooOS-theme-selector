@@ -1,5 +1,6 @@
 import argparse
 import os
+import pwd
 import sys
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def parse_prefix_directory(prefix_argument: str) -> Path:
 
 
 def build_argument_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog=PROGRAM_NAME, description="Install and apply the Odoo-OS global themes and keyboard shortcuts. Runs as root, through sudo when started as a normal user.")
+    parser = argparse.ArgumentParser(prog=PROGRAM_NAME, description="Install and apply the Odoo-OS global themes and keyboard shortcuts. Installing, or applying for another user, needs root: started as a normal user, it runs itself again through sudo.")
     subcommands = parser.add_subparsers(dest="subcommand", metavar="{install,apply,list}")
 
     install_parser = subcommands.add_parser("install", help="install themes, assets and shortcut schemes (the default)")
@@ -36,7 +37,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
 
     apply_parser = subcommands.add_parser("apply", help="apply a global theme, its layout and its shortcuts for a logged-in user")
     apply_parser.add_argument("choice", choices=list(THEME_CHOICES), help="theme to apply")
-    apply_parser.add_argument("--user", dest="user_name", metavar="NAME", help="user to apply it for (default: the user who ran sudo, else the one logged in to the desktop)")
+    apply_parser.add_argument("--user", dest="user_name", metavar="NAME", help="user to apply it for, needs root (default: yourself; from a root shell, the user logged in to the desktop)")
 
     subcommands.add_parser("list", help="list the theme choices")
     return parser
@@ -53,14 +54,29 @@ def parse_command_line_arguments(command_line_arguments: list[str]) -> argparse.
 def run_again_with_sudo(command_line_arguments: list[str]) -> None:
     """Replace this process with the same command under sudo, which asks for the password."""
     entry_script = Path(sys.argv[0]).resolve()
-    print(f"{PROGRAM_NAME}: root is needed (it installs packages and applies themes for a user): running it again with sudo", file=sys.stderr)
+    print(f"{PROGRAM_NAME}: root is needed (to install packages, or to apply for another user): running it again with sudo", file=sys.stderr)
     try:
         os.execvp("sudo", ["sudo", "--", sys.executable, str(entry_script), *command_line_arguments])
     except FileNotFoundError:
         raise SelectorError("sudo not found: run it as root") from None
 
 
+def find_current_process_user_name() -> str:
+    return pwd.getpwuid(os.geteuid()).pw_name
+
+
+def needs_root(arguments: argparse.Namespace) -> bool:
+    """Installing writes to /usr/share and runs apt. Applying for yourself only touches your own session and settings."""
+    if arguments.subcommand == "list":
+        return False
+    if arguments.subcommand == "apply":
+        return arguments.user_name not in (None, find_current_process_user_name())
+    return True
+
+
 def find_user_to_apply_for(requested_user_name: str | None) -> str:
+    if os.geteuid() != 0:
+        return find_current_process_user_name()
     if requested_user_name:
         return requested_user_name
     sudo_user_name = os.environ.get("SUDO_USER")
@@ -93,7 +109,7 @@ def main(command_line_arguments: list[str] | None = None) -> int:
     command_line_arguments = sys.argv[1:] if command_line_arguments is None else command_line_arguments
     arguments = parse_command_line_arguments(command_line_arguments)
     try:
-        if arguments.subcommand != "list" and os.geteuid() != 0:
+        if os.geteuid() != 0 and needs_root(arguments):
             run_again_with_sudo(command_line_arguments)
         succeeded = run_subcommand(arguments)
     except (SelectorError, OSError) as error:

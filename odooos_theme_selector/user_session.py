@@ -1,5 +1,6 @@
 """Run commands as a logged-in user, inside their Plasma session (their D-Bus session bus)."""
 import json
+import os
 import pwd
 import subprocess
 from dataclasses import dataclass
@@ -73,6 +74,13 @@ class UserSession:
             "QT_QPA_PLATFORM": "offscreen",
         }
 
+    @property
+    def is_current_process_user(self) -> bool:
+        return self.user_id == os.geteuid()
+
     def run_command(self, command: list[str]) -> subprocess.CompletedProcess[str]:
+        """Runs as the user, with the same clean environment whether we are that user already or root."""
+        if self.is_current_process_user:
+            return subprocess.run(command, env=self.build_environment(), capture_output=True, text=True)
         environment_assignments = [f"{name}={value}" for name, value in self.build_environment().items()]
         return subprocess.run(["runuser", "-u", self.user_name, "--", "env", "-i", *environment_assignments, *command], capture_output=True, text=True)

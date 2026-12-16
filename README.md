@@ -24,7 +24,7 @@ docs/
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
 shortcuts/                   # Plasma shortcut schemes (Windows / macOS-Gnome)
-odooos-theme-selector        # Installs and applies the themes + shortcuts (root)
+odooos-theme-selector        # Installs (root) and applies (any user) the themes + shortcuts
 odooos_theme_selector/       # Its Python code
 look-and-feel/
 ├── Windows/                 # Windows-style layout (bottom taskbar)
@@ -49,19 +49,20 @@ install scripts…) will be added as the work progresses.
 
 ## Getting started
 
-Run on the Ubuntu machine, as root (the script installs packages with apt):
+Install on the Ubuntu machine, as root (the script installs packages with apt):
 
 ```sh
 sudo ./odooos-theme-selector                     # system-wide, for all users (/usr/share)
 sudo ./odooos-theme-selector --prefix ~/staging  # into another directory, for packaging/tests
 ```
 
-Then apply a theme from your own Plasma session. This sets the global theme with
-its panel layout and the matching keyboard shortcuts:
+Then apply a theme from your own Plasma session, as yourself: no root or sudo
+rights needed. This sets the global theme with its panel layout and the matching
+keyboard shortcuts:
 
 ```sh
 ./odooos-theme-selector list                          # windows-/gnome- with -light, -dark or -autosync
-./odooos-theme-selector apply gnome-dark              # for yourself (asks for your sudo password)
+./odooos-theme-selector apply gnome-dark              # for yourself
 ./odooos-theme-selector apply gnome-autosync          # light by day, dark by night
 sudo ./odooos-theme-selector apply windows-light --user alice   # for another logged-in user
 ```
@@ -70,9 +71,9 @@ The `-autosync` choices turn on Plasma's automatic theme switching with the
 layout's light and dark themes; it follows the day-night schedule set in *System
 Settings → Colors & Themes → Global Theme*. Any other choice turns it off.
 
-The script always runs as root: started as a normal user it runs itself again
-through sudo. From a root shell (`su -`, root SSH), `apply` targets the user
-logged in to the desktop.
+Installing, and applying for another user (`--user`), need root: started as a
+normal user, the script then runs itself again through sudo. From a root shell
+(`su -`, root SSH), `apply` targets the user logged in to the desktop.
 
 The shortcut schemes can also be loaded by hand in *System Settings → Keyboard →
 Shortcuts → Load Scheme…*, *Odoo (Windows)* or *Odoo (macOS / Gnome)* (see

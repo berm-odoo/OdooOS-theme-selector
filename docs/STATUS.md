@@ -48,8 +48,8 @@ Rules every theme must follow: [THEME-REQUIREMENTS.md](THEME-REQUIREMENTS.md).
 
 ### Install script (`odooos-theme-selector`)
 
-Ported from `install.sh` to Python (standard library only). Runs only as root, since
-it installs packages with apt; the `--user` mode of `install.sh` is gone.
+Ported from `install.sh` to Python (standard library only). Installing runs only as
+root, since it installs packages with apt; the `--user` mode of `install.sh` is gone.
 
 - `sudo ./odooos-theme-selector`: system-wide into `/usr/share`; also
   apt-installs the packages the themes need (`papirus-icon-theme`).
@@ -59,9 +59,11 @@ it installs packages with apt; the `--user` mode of `install.sh` is gone.
 - `./odooos-theme-selector apply <choice>`: applies a global theme with its
   layout (`plasma-apply-lookandfeel --resetLayout`) and the matching shortcut
   scheme, in the Plasma session of the user who ran it (or `--user NAME`).
-- Always runs as root: started as a normal user, it runs itself again through
-  sudo. From a root shell, `apply` targets the user logged in to the desktop
-  (and asks for `--user` if there are several).
+- `apply` for yourself needs no root and no sudo rights: it only touches your
+  own session and settings. Installing and `apply --user NAME` for someone else
+  need root: started as a normal user, the script runs itself again through sudo.
+  From a root shell, `apply` targets the user logged in to the desktop (and asks
+  for `--user` if there are several).
 - The launcher widgets no longer set their own `Alt+F1`: each layout reset left a
   dead widget entry holding the key, so the scheme could not set it.
 
@@ -69,6 +71,11 @@ it installs packages with apt; the `--user` mode of `install.sh` is gone.
 
 On a freshly installed machine: system-wide install, Odoo Dark (macOS / Gnome)
 applied with its layout, Gnome shortcuts imported, Papirus installed by the script.
+
+`apply` without root: as `odoo` with no cached sudo credentials, and as a new user
+who is not in the sudo group (headless Plasma session: virtual KWin + plasmashell).
+Theme, layout, autosync and shortcuts applied; `--user` for someone else falls
+back to sudo and is refused.
 
 ### Open issues
 
@@ -81,8 +88,7 @@ applied with its layout, Gnome shortcuts imported, Papirus installed by the scri
 
 ## Plan
 
-1. **Port the install script to Python.** In progress on branch
-   `port-install-to-python`.
+1. **Port the install script to Python.** Done.
    - Done: `odooos-theme-selector` installs the same files as `install.sh`
      (checked file by file on the test machine). It runs only as root, so the
      `--user` mode is dropped.
