@@ -19,6 +19,7 @@ assets/                      # Files referenced by the themes (wallpapers, icons
 ├── wallpapers/Odoo/         # Wallpaper package "Odoo"
 └── pixmaps/                 # Application menu icon
 docs/
+├── MANUAL-INSTALL.md        # Installing every file by hand, system-wide or per user
 ├── SHORTCUTS.md             # Keyboard shortcut sets (Windows / macOS-Gnome)
 ├── STATUS.md                # What is done, open issues and the plan
 └── THEME-REQUIREMENTS.md    # Rules every global theme must follow
@@ -82,6 +83,9 @@ installs the package with apt when it is missing.
 
 Then pick the theme in *System Settings → Colors & Themes → Global Theme*
 (tick *Desktop and window layout* to get the panel layout).
+
+To install or remove a single piece by hand, or to install for one user without
+root, see [docs/MANUAL-INSTALL.md](docs/MANUAL-INSTALL.md).
 
 ## Contributing
 

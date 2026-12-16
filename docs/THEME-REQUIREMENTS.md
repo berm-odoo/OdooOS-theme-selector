@@ -113,7 +113,8 @@ desktop icon positions (`ItemGeometries*`), saved schedules.
 
 Every file a theme references must live in this repository and be installed
 by `odooos-theme-selector` (a new hard-coded asset path must be added to
-`install_theme_assets` in `odooos-theme-selector`). Hard-coded paths and where they come from:
+`install_theme_assets` in `odooos_theme_selector/installer.py`, and to the
+per-user path rewrite in [MANUAL-INSTALL.md](MANUAL-INSTALL.md)). Hard-coded paths and where they come from:
 
 | Installed path                              | Repo source                     |
 |---------------------------------------------|---------------------------------|
