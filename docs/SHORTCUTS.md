@@ -29,7 +29,6 @@ Decisions so far:
 | Files (Dolphin)                 | `Meta+E`              |                                               |
 | System Settings                 | `Meta+I`              |                                               |
 | Search / run (KRunner)          | `Alt+Space`, `Alt+F2` | ✅                                            |
-| Switch virtual desktop          | `Meta+Ctrl+Left/Right`| ✅                                            |
 
 ## 2. Windows layout (`odoo-windows-*`)
 
@@ -44,6 +43,9 @@ Decisions so far:
 | Snap left / right          | `Meta+Left/Right`        | ✅                                      |
 | Open pinned app N          | `Meta+1` … `Meta+9`      | ✅ Taskbar entries                      |
 | Task manager (System Monitor) | `Ctrl+Shift+Esc`      |                                         |
+| Switch desktop left / right | `Meta+Ctrl+Left/Right` | ✅ Windows "virtual desktops"           |
+| Move window to desktop left / right | `Meta+Ctrl+Shift+Left/Right` | ✅                        |
+| First desktop              | `Ctrl+F1`                | ✅                                      |
 
 ## 3. macOS / Gnome layout (`odoo-gnome-*`)
 
@@ -58,7 +60,9 @@ Decisions so far:
 | Maximise / restore              | `Meta+Up`               | Gnome; replaces "tile to top"                 |
 | Restore / minimise              | `Meta+Down`             | Gnome; replaces "tile to bottom"              |
 | Tile left / right               | `Meta+Left/Right`       | ✅                                            |
-| Switch desktop                  | `Meta+PgUp/PgDown`      | Gnome; replaces maximise / minimise           |
+| Switch workspace left / right   | `Meta+PgUp/PgDown`, `Meta+Alt+Left/Right`, `Ctrl+Alt+Left/Right` | Gnome; `Meta+PgUp/PgDown` replace maximise / minimise |
+| Move window to workspace left / right | `Meta+Shift+PgUp/PgDown`, `Meta+Alt+Shift+Left/Right`, `Ctrl+Alt+Shift+Left/Right` | Gnome |
+| First workspace / move window there | `Meta+Home` / `Meta+Shift+Home` | Gnome (no "last workspace" action in KWin) |
 | Open dock app N                 | `Meta+1` … `Meta+9`     | ✅                                            |
 | Show desktop                    | `Meta+D`                | ✅                                            |
 
@@ -105,6 +109,10 @@ Either way, only the actions in the scheme change.
   scheme clears both, the Windows scheme restores them.
 - Konsole `Ctrl+Alt+T`, Dolphin `Meta+E`, System Settings `Meta+I` and Spectacle
   `Meta+Shift+S` are already defaults; both schemes pin them anyway.
+- `Meta+Alt+Left/Right` focus the window to the left / right in KWin: the Gnome
+  scheme clears them for the workspace keys, the Windows scheme restores them.
+  The Gnome scheme also drops Plasma's `Meta+Ctrl+Left/Right`,
+  `Meta+Ctrl+Shift+Left/Right` and `Ctrl+F1` for desktops, which GNOME does not have.
 - `Meta+R` is Spectacle's region recording by default: the Windows scheme
   leaves it `Meta+Shift+R` only, the Gnome scheme restores both.
 - `Meta` alone is a normal shortcut key in Plasma 6 (`Meta` in the shortcut list,

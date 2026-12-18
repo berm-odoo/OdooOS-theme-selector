@@ -16,18 +16,26 @@ Log Out=Ctrl+Alt+Del
 [kwin][Global Shortcuts]
 Overview=Meta+Tab; Meta+W
 Show Desktop=Meta+D
+# Workspaces: Plasma's defaults, as on Windows (Meta+Ctrl+Left/Right), with Shift the
+# active window comes along. Restores what the Gnome scheme changes.
 Switch One Desktop to the Left=Meta+Ctrl+Left
 Switch One Desktop to the Right=Meta+Ctrl+Right
+Switch Window Left=Meta+Alt+Left
+Switch Window Right=Meta+Alt+Right
+Switch to Desktop 1=Ctrl+F1
 Switch to Next Desktop=
 Switch to Previous Desktop=
 Walk Through Windows=Alt+Tab
 Window Close=Alt+F4
 Window Maximize=Meta+Up
 Window Minimize=Meta+Down
+Window One Desktop to the Left=Meta+Ctrl+Shift+Left
+Window One Desktop to the Right=Meta+Ctrl+Shift+Right
 Window Quick Tile Bottom=
 Window Quick Tile Left=Meta+Left
 Window Quick Tile Right=Meta+Right
 Window Quick Tile Top=
+Window to Desktop 1=
 
 [plasmashell][Global Shortcuts]
 activate application launcher=Meta; Alt+F1

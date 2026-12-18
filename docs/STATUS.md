@@ -118,6 +118,10 @@ Selector and window:
 - The window is in English only.
 
 Not tested yet:
+- The GNOME workspace keys of the Gnome scheme (switch, move the window along,
+  first workspace) and their Plasma defaults restored by the Windows scheme:
+  KWin's action names (`Switch Window Left`, `Window One Desktop to the Left`,
+  `Window to Desktop 1`…) are from KWin 6, not read on the test machine yet.
 - Automatic switching at sunset (only daytime so far).
 - The first-login window at a real graphical login of a *new* user (tested:
   existing user with the marker removed, and a new user in a headless session).

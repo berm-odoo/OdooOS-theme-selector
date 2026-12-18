@@ -17,18 +17,27 @@ Log Out=Ctrl+Alt+Del
 [kwin][Global Shortcuts]
 Overview=Meta; Meta+W
 Show Desktop=Meta+D
-Switch One Desktop to the Left=Meta+Ctrl+Left
-Switch One Desktop to the Right=Meta+Ctrl+Right
-Switch to Next Desktop=Meta+PgDown
-Switch to Previous Desktop=Meta+PgUp
+# Workspaces as in GNOME: Meta+PgUp/PgDown, Meta+Alt+Left/Right or Ctrl+Alt+Left/Right switch,
+# with Shift the active window comes along; Meta+Home goes to the first one. KWin's own
+# Meta+Alt+Left/Right (focus the window to the left / right) is cleared for them.
+Switch One Desktop to the Left=Meta+PgUp; Meta+Alt+Left; Ctrl+Alt+Left
+Switch One Desktop to the Right=Meta+PgDown; Meta+Alt+Right; Ctrl+Alt+Right
+Switch Window Left=
+Switch Window Right=
+Switch to Desktop 1=Meta+Home
+Switch to Next Desktop=
+Switch to Previous Desktop=
 Walk Through Windows=Meta+Tab; Alt+Tab
 Window Close=Alt+F4; Meta+Q
 Window Maximize=Meta+Up
 Window Minimize=Meta+Down; Meta+H
+Window One Desktop to the Left=Meta+Shift+PgUp; Meta+Alt+Shift+Left; Ctrl+Alt+Shift+Left
+Window One Desktop to the Right=Meta+Shift+PgDown; Meta+Alt+Shift+Right; Ctrl+Alt+Shift+Right
 Window Quick Tile Bottom=
 Window Quick Tile Left=Meta+Left
 Window Quick Tile Right=Meta+Right
 Window Quick Tile Top=
+Window to Desktop 1=Meta+Shift+Home
 
 [plasmashell][Global Shortcuts]
 activate application launcher=Meta+A; Alt+F1
