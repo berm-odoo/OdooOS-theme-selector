@@ -45,7 +45,7 @@ Decisions so far:
 | Task manager (System Monitor) | `Ctrl+Shift+Esc`      |                                         |
 | Switch desktop left / right | `Meta+Ctrl+Left/Right` | ✅ Windows "virtual desktops"           |
 | Move window to desktop left / right | `Meta+Ctrl+Shift+Left/Right` | ✅                        |
-| First desktop              | `Ctrl+F1`                | ✅                                      |
+| First desktop              | `Meta+F1`, `Ctrl+F1`     | ✅                                      |
 
 ## 3. macOS / Gnome layout (`odoo-gnome-*`)
 
@@ -112,7 +112,7 @@ Either way, only the actions in the scheme change.
 - `Meta+Alt+Left/Right` focus the window to the left / right in KWin: the Gnome
   scheme clears them for the workspace keys, the Windows scheme restores them.
   The Gnome scheme also drops Plasma's `Meta+Ctrl+Left/Right`,
-  `Meta+Ctrl+Shift+Left/Right` and `Ctrl+F1` for desktops, which GNOME does not have.
+  `Meta+Ctrl+Shift+Left/Right` and `Meta+F1`, `Ctrl+F1` for desktops, which GNOME does not have.
 - `Meta+R` is Spectacle's region recording by default: the Windows scheme
   leaves it `Meta+Shift+R` only, the Gnome scheme restores both.
 - `Meta` alone is a normal shortcut key in Plasma 6 (`Meta` in the shortcut list,

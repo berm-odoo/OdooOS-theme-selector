@@ -92,6 +92,9 @@ autosync, a custom `XDG_DATA_HOME`, and root applying with `--user`.
 ### Open issues
 
 Desktop:
+- In the Gnome scheme, `Meta+Shift+Home` moves the window to the first workspace
+  but, unlike GNOME, does not follow it there: KWin's `Window to Desktop 1` has
+  no option for that. GNOME's `Super+End` (last workspace) has no KWin action.
 - The launcher's Favorites are empty on a fresh install: both layouts set
   `favoritesPortedToKAstats=true` with no favorites, so Plasma imports none
   (plan step 6).
@@ -118,10 +121,6 @@ Selector and window:
 - The window is in English only.
 
 Not tested yet:
-- The GNOME workspace keys of the Gnome scheme (switch, move the window along,
-  first workspace) and their Plasma defaults restored by the Windows scheme:
-  KWin's action names (`Switch Window Left`, `Window One Desktop to the Left`,
-  `Window to Desktop 1`…) are from KWin 6, not read on the test machine yet.
 - Automatic switching at sunset (only daytime so far).
 - The first-login window at a real graphical login of a *new* user (tested:
   existing user with the marker removed, and a new user in a headless session).
