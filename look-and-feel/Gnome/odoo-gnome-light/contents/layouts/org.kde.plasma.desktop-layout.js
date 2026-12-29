@@ -35,7 +35,7 @@ desktops().forEach(function (desktop) {
     desktop.writeConfig("SlidePaths", "/usr/share/wallpapers/");
 });
 
-// --- Top bar: full-screen launcher | spacer | tray, clock, show desktop ---
+// --- Top bar: full-screen launcher | global menu | spacer | tray, clock, show desktop ---
 var top = new Panel;
 top.location = "top";
 top.height = 40;
@@ -51,6 +51,9 @@ launcher.writeConfig("icon", "/usr/share/pixmaps/taskbar-menu-icon.png");
 launcher.writeConfig("showAppsByName", "true");
 launcher.writeConfig("favoritesPortedToKAstats", "true");
 launcher.writeConfig("systemFavorites", "suspend,hibernate,reboot,shutdown");
+
+// Global menu: the menu bar of the active window, macOS style.
+top.addWidget("org.kde.plasma.appmenu");
 
 var spacer = top.addWidget("org.kde.plasma.panelspacer");
 spacer.currentConfigGroup = ["General"];
