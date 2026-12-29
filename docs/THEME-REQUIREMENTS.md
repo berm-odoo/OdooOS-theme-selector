@@ -18,7 +18,8 @@ pinned apps, tray, clock, show desktop.
 
 **macOS / Gnome** (reference: `look-and-feel/Gnome/Docs/Manual_Layout/`):
 - Top bar: floating, full width, always visible, height 40.
-  Full-screen launcher (Application Dashboard) | flexible spacer |
+  Full-screen launcher (Application Dashboard) | global menu
+  (`org.kde.plasma.appmenu`, the active window's menu bar) | flexible spacer |
   margins separator, tray, clock, show desktop.
   No pager.
 - Bottom dock: floating, centred, fit content, *dodge windows*, height 70.

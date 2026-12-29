@@ -21,8 +21,8 @@ Four Plasma global themes (look-and-feel packages), two layouts × light/dark:
   Plasma style everywhere, day/night wallpaper kept, saved popup sizes and other
   machine-specific state removed.
 - **macOS / Gnome layout**: floating top bar (full-screen Application Dashboard,
-  tray, clock, show desktop) and a floating bottom dock (pinned apps, dodges
-  windows).
+  global menu, tray, clock, show desktop) and a floating bottom dock (pinned apps,
+  dodges windows).
 - Both layouts pin the same 10 applications.
 - Every file a theme references (wallpapers, menu icon) is in `assets/`.
 - Icons: GNOME's Adwaita and Ubuntu's Yaru were tested on the machine and rejected;

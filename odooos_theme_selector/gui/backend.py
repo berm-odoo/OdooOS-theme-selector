@@ -27,7 +27,7 @@ LAYOUT_DESCRIPTIONS = [
     LayoutDescription(
         "gnome",
         "macOS / Gnome",
-        "A top bar with the application launcher and the clock, and a dock for your apps at the bottom. Gnome keyboard shortcuts: the Meta key opens the overview.",
+        "A top bar with the application launcher, the active window's menu and the clock, and a dock for your apps at the bottom. Gnome keyboard shortcuts: the Meta key opens the overview.",
     ),
 ]
 
