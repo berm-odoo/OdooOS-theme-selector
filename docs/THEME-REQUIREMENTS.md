@@ -99,6 +99,10 @@ These apps must be installed on the target system (system-wide Flatpaks for the
 
 - Desktop: KPackage `/usr/share/backgrounds/odoo/` (`assets/backgrounds/odoo/`),
   which has `images/` (light) and `images_dark/` (dark).
+- Sizes: every image exists as `1920x1080.png` (16:9) and `1920x1200.png` (16:10),
+  in both wallpaper packages, light and dark. Plasma picks the one closest to the
+  screen. The desktop images carry the "Prevent Croissantage" message, the lock
+  screen ones do not.
 - **Day/night cycle on**: `Image=file:///usr/share/backgrounds/odoo/#day-night`
   and `DynamicMode=1` (switch at sunrise / sunset).
 - Do not ship `DarkLightScheduleState`: Plasma computes it at runtime.

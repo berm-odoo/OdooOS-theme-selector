@@ -98,8 +98,9 @@ Desktop:
 - The launcher's Favorites are empty on a fresh install: both layouts set
   `favoritesPortedToKAstats=true` with no favorites, so Plasma imports none
   (plan step 6).
-- The wallpapers only exist in 1920x1080 and are drawn with `FillMode=0`
-  (stretch): distorted on 16:10 screens, blurry on HiDPI ones (plan step 5).
+- The wallpapers exist in 1920x1080 and 1920x1200 only and are drawn with
+  `FillMode=0` (stretch): right on 16:9 and 16:10 screens, distorted on other
+  ratios (ultrawide, 4:3), blurry on HiDPI ones (plan step 5).
 - The pinned apps assume software the package does not depend on: five system-wide
   Flatpaks (Discord, ONLYOFFICE, Spotify, Joplin, Kooha, by their
   `/var/lib/flatpak/...` path), Google Chrome and RustDesk. A missing one leaves a
@@ -241,26 +242,18 @@ Package:
 
 Next steps, in no particular order:
 
-5. **Wallpapers for 16:10 screens.** Today both wallpaper packages
+5. **Wallpapers for 16:10 screens.** Done: both wallpaper packages
    (`assets/backgrounds/odoo/`: desktop, day/night; `assets/wallpapers/Odoo/`:
-   lock screen) hold only `1920x1080.png` in `images/` and `images_dark/`, and
-   the layouts stretch it (`FillMode=0`).
-   - Get 1920x1200 light and dark versions from the original artwork, not
-     stretched or cropped from 1920x1080: the logo and the "Prevent Croissantage"
-     text must keep their place.
-   - Add them as `contents/images/1920x1200.png` and
-     `contents/images_dark/1920x1200.png` in both packages. Plasma picks the
-     image whose size is closest to the screen's, so nothing else has to point at
-     them, and `debian/odooos-theme-selector.install` already copies the whole
-     directories.
-   - Decide the fill mode for other ratios (ultrawide, 4:3): keep stretch, or
-     switch to `FillMode=2` (scaled and cropped) in the four layout scripts and
-     THEME-REQUIREMENTS.
+   lock screen) hold `1920x1080.png` and `1920x1200.png` in `images/` and
+   `images_dark/`. Plasma picks the image closest to each screen, so nothing else
+   points at the sizes, and users get new ones with the package update, without
+   applying a theme again.
+   - The 1920x1200 dark desktop is the plain artwork with the "Prevent
+     Croissantage" message copied from the 1920x1080 one.
+   - Left to do: decide the fill mode for other ratios (keep stretch, or
+     `FillMode=2`, scaled and cropped, in the four layout scripts and
+     THEME-REQUIREMENTS).
    - Optional: larger sizes (2560x1600, 3840x2160) so HiDPI screens are sharp.
-   - Test on the test machine at 1920x1080 and 1920x1200 (`kscreen-doctor`):
-     desktop by day and by night, lock screen, both layouts. Users who already
-     applied a theme pick up the new sizes with the package update, without
-     applying again (the wallpaper setting points at the package directory).
 
 6. **Favorites in the launcher.** Kickoff (Windows) and the Application
    Dashboard (macOS / Gnome) keep favorites in Plasma's activity database
