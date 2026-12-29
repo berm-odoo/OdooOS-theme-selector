@@ -1,3 +1,12 @@
+odooos-theme-selector (0.2.2) resolute; urgency=medium
+
+  * The macOS / Gnome top bar has the global menu, the menu bar of the active
+    window, next to the launcher. Apply the theme again to get it.
+  * Add 1920x1200 wallpapers, desktop and lock screen, light and dark. Plasma
+    picks them on 16:10 screens instead of stretching the 1920x1080 ones.
+
+ -- BE SysAdmins Team <besysadmin@odoo.com>  Tue, 29 Dec 2026 10:55:51 +0100
+
 odooos-theme-selector (0.2.1) resolute; urgency=medium
 
   * The macOS / Gnome shortcut scheme uses GNOME's workspace keys:
