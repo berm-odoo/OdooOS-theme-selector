@@ -10,3 +10,5 @@ debian/*.debhelper.log
 
 # make deb output
 dist/
+
+.directory
